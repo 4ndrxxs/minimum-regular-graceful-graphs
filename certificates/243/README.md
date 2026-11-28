@@ -25,3 +25,16 @@ lake exe cache get
 lake build GracefulGraphs
 lake env leanchecker -v Fixed243
 ```
+
+Claude Sonnet 5 independently identified all 22 forced neighbors from the labels alone. A separate count over the 351 unordered pairs checked its list. [Question, answer and comparison](independent-count.json)
+
+## A restriction on every candidate
+
+In a gracefully labeled $k$-regular graph on $n$ vertices, a nonconstant arithmetic progression fully contained in the labels has at most $n-k+1$ terms. Suppose it has $t$ terms. There are only $t-1$ distinct positive distances inside the progression, so the graph induced by those vertices has at most $t-1$ edges. If $t\ge n-k+2$, each of the $t$ vertices has at most $n-t\le k-2$ neighbors outside. Each would therefore have at least two neighbors inside. The induced graph would have at least $t$ edges by the degree sum formula, a contradiction.
+
+At degree 18 on 27 vertices the maximum is ten. The displayed ruler contains the 13-term progression from 28 to 208 in steps of 15. The restriction applies to every alternative choice of the 27 labels. [Lean theorem](../../FormalSearch/ProgressionBound.lean) · [Kernel replay](progression-kernel.json)
+
+```sh
+lake build GracefulSearch
+lake env leanchecker -v ProgressionBound
+```

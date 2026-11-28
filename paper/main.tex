@@ -228,7 +228,7 @@ and takes the published ruler bounds at lengths 187 and 204 as hypotheses.
 \end{proof}
 
 \newpage
-\section{An obstruction from equal sums}
+\section{Restrictions on the vertex labels}
 
 A ruler supplies the possible edge lengths. Regularity constrains which
 pairs of marks can be chosen together. The following bound counts all
@@ -273,6 +273,29 @@ For the candidate order \(n=22\) with \(k=15\) we have \(c=6\).
 Seven equal-sum pairs would give \(\binom{7}{2}=21\), so every sum
 has at most six pairs. This necessary condition applies to each
 candidate labeling in the 165-edge case.
+
+\begin{theorem}\label{thm:progression}
+Suppose a graceful \(k\)-regular graph on \(n\) vertices has a
+positive edge count. If its labels contain an arithmetic progression
+of length \(t\) and positive step, then \(t\le n-k+1\).
+\end{theorem}
+
+\begin{proof}
+The progression supplies only \(t-1\) distinct positive differences.
+Hence the subgraph induced by its \(t\) vertices has at most \(t-1\)
+edges. If \(t\ge n-k+2\), each of those vertices has at most
+\(n-t\le k-2\) neighbors outside. Each would have degree at least
+two inside, forcing at least \(t\) edges in the induced subgraph.
+\end{proof}
+
+For the 243-edge, degree-18 case singled out by Knuth in his
+\href{https://www-cs-faculty.stanford.edu/~knuth/err4f7.textxt}{correction to answer 93},
+there would be 27 vertices. Thus eleven labels in arithmetic
+progression exclude a candidate. The 27 marks on line 340279 of
+Pegg's archive~\cite{pegg-data} include the thirteen labels
+\(28,43,\ldots,208\). They also force 22 incident edges at label 7,
+each the sole pair at its distance. The existence of a graph on
+another set of labels remains open here.
 
 \newpage
 \section{Which label sets attain the minimum?}

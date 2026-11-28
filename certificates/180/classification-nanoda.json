@@ -1,0 +1,14 @@
+{
+  "theorem": "Graceful15.LabelSets.Enumeration.classification_from_published_upper",
+  "exportBytes": 309556021,
+  "exportSha256": "b08256dabcb9d2003e91f0c8687491e0c3a26e4237c50415740473ee787f5e9e",
+  "checker": "nanoda_bin",
+  "permittedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "exitCode": 0,
+  "seconds": 5573.8,
+  "completedUTC": "2026-11-28T21:24:25.782890+00:00"
+}

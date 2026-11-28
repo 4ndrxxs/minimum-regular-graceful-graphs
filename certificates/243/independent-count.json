@@ -1,0 +1,63 @@
+{
+  "models": [
+    "claude-sonnet-5"
+  ],
+  "prompt": "Work independently on this finite mathematical question. A candidate 18-regular graceful simple graph has vertex labels [0, 1, 2, 3, 7, 14, 21, 28, 43, 58, 73, 88, 103, 118, 133, 148, 163, 178, 193, 208, 216, 224, 232, 240, 241, 242, 243]. Every distance 1 through 243 must occur on one edge. Analyze vertex 7 (the label, not its index). Compute the sorted other labels that must be neighbors of 7 solely because they realize a distance appearing only once among unordered pairs of distinct labels. Report exactly one JSON object with keys forced (array of integers), bound (integer lower bound for the degree at 7), ruled_out (boolean for THIS ruler). You may reason by arithmetic or write pseudocode for yourself. Use no tools and make no assumptions about other rulers.",
+  "answer": {
+    "forced": [
+      1,
+      2,
+      3,
+      43,
+      58,
+      73,
+      88,
+      103,
+      118,
+      133,
+      148,
+      163,
+      178,
+      193,
+      208,
+      216,
+      224,
+      232,
+      240,
+      241,
+      242,
+      243
+    ],
+    "bound": 22,
+    "ruled_out": true
+  },
+  "independentlyEnumerated": {
+    "forced": [
+      1,
+      2,
+      3,
+      43,
+      58,
+      73,
+      88,
+      103,
+      118,
+      133,
+      148,
+      163,
+      178,
+      193,
+      208,
+      216,
+      224,
+      232,
+      240,
+      241,
+      242,
+      243
+    ],
+    "bound": 22,
+    "ruled_out": true
+  },
+  "agrees": true
+}

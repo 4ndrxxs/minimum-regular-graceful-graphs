@@ -1,0 +1,20 @@
+{
+  "Model": {
+    "source": "bef0855ef9fa676d1f0cccd97c721c18a270a936c683a95d2e743aacbdf30972",
+    "object": "ad94cba13cbfe4321f91ba5358cf379736bd9dd6ceaac4e06ec9ebb6810cb25f",
+    "axioms": "",
+    "kernel": "replaying Model"
+  },
+  "GroupCapacity": {
+    "source": "4bb51bbc3f3a6d8242a838fdb9568a19a57ae3c0a3600f0325fe9526f67a0f96",
+    "object": "28e29753950939512a234fbf918135bd4ae0f301996ac2108e5acb71ae96446b",
+    "axioms": "'Graceful15.FormalSearch.GroupCapacity.group_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "kernel": "replaying GroupCapacity"
+  },
+  "ProgressionBound": {
+    "source": "971d6dd78b840680a804b8224fc0cf3635848e848e99b4b7365c83548dcf8a0d",
+    "object": "dc8f411df714dc85b1a2016e9ed2dcd0a1b40677e5b6d47c7083cc7fcf89f9ea",
+    "axioms": "'Graceful15.FormalSearch.ProgressionBound.progression_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Graceful15.FormalSearch.ProgressionBound.graph_progression_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Graceful15.FormalSearch.ProgressionBound.no_eleven_at_243' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "kernel": "replaying ProgressionBound"
+  }
+}

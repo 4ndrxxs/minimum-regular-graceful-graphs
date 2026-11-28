@@ -15,5 +15,5 @@ globs = ["Result", "Minimum", "Calibrations", "Bounds", "Shenzhen", "StructuralB
 [[lean_lib]]
 name = "GracefulSearch"
 srcDir = "FormalSearch"
-roots = ["Model", "SymmetricPairs", "SymmetricPairsParity", "GraphLabeling"]
-globs = ["Model", "SymmetricPairs", "SymmetricPairsParity", "GraphLabeling"]
+roots = ["Model", "SymmetricPairs", "SymmetricPairsParity", "GraphLabeling", "ProgressionBound"]
+globs = ["Model", "SymmetricPairs", "SymmetricPairsParity", "GraphLabeling", "GroupCapacity", "ProgressionBound"]

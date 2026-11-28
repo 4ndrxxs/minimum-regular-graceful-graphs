@@ -79,3 +79,5 @@ Pegg’s public prediction, the published ruler and the chosen edge representati
 ### The open 243-edge case
 
 Knuth asks whether an 18-regular graceful graph on 27 vertices can have 243 edges. For the 27 labels listed at length 243 in Pegg's extended archive, a direct count forces 22 distinct edges at the vertex labeled 7. This rules out that particular set of labels. The existence question over all label sets remains open here. [Proof and 22 forced distances](certificates/243/README.md) · [Knuth's correction to answer 93](https://www-cs-faculty.stanford.edu/~knuth/err4f7.textxt)
+
+Every candidate must also avoid eleven labels in arithmetic progression. More generally, a graceful regular graph with $n$ vertices and degree $k$ has at most $n-k+1$ labels in any arithmetic progression fully contained in its label set. [Proof on the unordered edges of a simple graph](FormalSearch/ProgressionBound.lean)

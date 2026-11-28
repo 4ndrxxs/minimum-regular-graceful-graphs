@@ -48,3 +48,5 @@ The theorem `verified_lower_bounds` proves directly that at least 3,364 oriented
 Each supporting set has a unique representative under reflection. A symmetric set of 24 marks in this interval can measure at most 144 positive distances, whereas a complete ruler must measure 180. This part holds independently of the published count. [Geometric bound](../../FormalSearch/ReflectionGeometry.lean) · [Unique representative](../../FormalSearch/ReflectionClasses.lean)
 
 The graph-family proof also passed two independent implementations of the Lean kernel, Nanoda and Lean4Lean. Both checked the same 40,042,997-byte declaration export. Lean4Lean checked 29,706 declarations. The label-set classification used 2,251 generated Lean source files. [Verification record](verification.json)
+
+Nanoda also checked the complete 309,556,021-byte export of the label-set classification theorem. Its numerical hypothesis is the published upper bound of 24,518 oriented rulers. [Classification check and export fingerprint](classification-nanoda.json)
