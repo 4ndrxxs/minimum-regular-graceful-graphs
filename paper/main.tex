@@ -276,22 +276,31 @@ candidate labeling in the 165-edge case.
 
 \begin{theorem}\label{thm:progression}
 Suppose a graceful \(k\)-regular graph on \(n\) vertices has a
-positive edge count. If its labels contain an arithmetic progression
-of length \(t\) and positive step, then \(t\le n-k+1\).
+positive edge count. If \(t\) distinct labels occupy positions in an
+arithmetic progression of \(w\ge1\) terms, then
+\[
+  tk\le 2(w-1)+t(n-t).
+\]
+In particular, a progression of positive step contained in the labels
+has at most \(n-k+1\) terms.
 \end{theorem}
 
 \begin{proof}
-The progression supplies only \(t-1\) distinct positive differences.
-Hence the subgraph induced by its \(t\) vertices has at most \(t-1\)
-edges. If \(t\ge n-k+2\), each of those vertices has at most
-\(n-t\le k-2\) neighbors outside. Each would have degree at least
-two inside, forcing at least \(t\) edges in the induced subgraph.
+The \(w\) positions supply at most \(w-1\) distinct positive differences.
+An internal edge contributes twice to the degree sum on the chosen
+vertices. There are at most \(t(n-t)\) edges from them to the other
+vertices, each contributing once. This proves the inequality.
+For a full progression set \(w=t\). If \(t\ge n-k+2\), the inequality
+would require \(2t\le2(t-1)\).
 \end{proof}
 
 For the 243-edge, degree-18 case singled out by Knuth in his
 \href{https://www-cs-faculty.stanford.edu/~knuth/err4f7.textxt}{correction to answer 93},
 there would be 27 vertices. Thus eleven labels in arithmetic
-progression exclude a candidate. The 27 marks on line 340279 of
+progression exclude a candidate. Even twelve marks among eighteen
+equally spaced positions are impossible. Those twelve vertices would need
+at least eighteen internal edges drawn from at most seventeen lengths.
+The 27 marks on line 340279 of
 Pegg's archive~\cite{pegg-data} include the thirteen labels
 \(28,43,\ldots,208\). They also force 22 incident edges at label 7,
 each the sole pair at its distance. The existence of a graph on

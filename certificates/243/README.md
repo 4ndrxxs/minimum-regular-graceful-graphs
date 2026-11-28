@@ -34,6 +34,8 @@ In a gracefully labeled $k$-regular graph on $n$ vertices, a nonconstant arithme
 
 At degree 18 on 27 vertices the maximum is ten. The displayed ruler contains the 13-term progression from 28 to 208 in steps of 15. The restriction applies to every alternative choice of the 27 labels. [Lean theorem](../../FormalSearch/ProgressionBound.lean) · [Kernel replay](progression-kernel.json)
 
+The same edge count handles gaps. If $t$ distinct labels occupy any of $w$ equally spaced positions, their degree sum satisfies $tk\le 2(w-1)+t(n-t)$. At most $w-1$ internal edges use distinct lengths and at most $t(n-t)$ edges leave the chosen vertices. In the 243-edge problem, any twelve marks among eighteen equally spaced positions would require at least eighteen internal edges with only seventeen available lengths. The theorem applies for every choice of the occupied positions. [Independent count and review](window-review.json)
+
 ```sh
 lake build GracefulSearch
 lake env leanchecker -v ProgressionBound

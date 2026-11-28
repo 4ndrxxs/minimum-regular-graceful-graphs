@@ -38,6 +38,35 @@ theorem subset_capacity {n m k : ℕ} [NeZero m] (s : Realization n m k)
         ∑ p ∈ s.marks \ T, (fresh T T p).card := h
        _ ≤ _ := by rw [two_mul]; exact Nat.add_le_add_left e _
 
+/-- An arithmetic progression with `w` slots offers at most `w-1` internal
+edge lengths, even when the chosen labels leave holes. -/
+theorem progression_window {n m k w : ℕ} [NeZero m] (s : Realization n m k)
+    (T : Finset (Mark m)) (sub : T ⊆ s.marks) (base step : ℕ)
+    (slots : ∀ x ∈ T, ∃ i : Fin w, x.val = base + step*i.val) :
+    T.card*k ≤ 2*(w-1) + (n-T.card)*T.card := by
+  classical
+  let f (j : ℕ) : Fin m := idx (m := m) (step * (j+1))
+  have theLengths : lengths T T ⊆ (range (w-1)).image f := by
+    intro d hd
+    obtain ⟨x,hx,y,hy,eq⟩ := (mem_filter.mp hd).2
+    obtain ⟨i,xi⟩ := slots x hx
+    obtain ⟨j,yj⟩ := slots y hy
+    rw [xi, yj, Nat.dist_add_add_left, Nat.dist_mul_left] at eq
+    have hi := i.isLt
+    have hj := j.isLt
+    have small : Nat.dist i.val j.val < w := by unfold Nat.dist; omega
+    have nonzero : 0 < Nat.dist i.val j.val := by
+      by_contra! z
+      have : Nat.dist i.val j.val = 0 := by omega
+      simp [this] at eq
+    refine mem_image.mpr ⟨Nat.dist i.val j.val-1,mem_range.mpr (by omega),?_⟩
+    have cancel : Nat.dist i.val j.val - 1 + 1 = Nat.dist i.val j.val := by omega
+    simp only [f,cancel,eq,idx_succ]
+  have bound := (card_le_card theLengths).trans card_image_le
+  rw [card_range] at bound
+  have cap := subset_capacity s T sub
+  omega
+
 /-- If the arithmetic progression has a positive step, it contains at most
 `n-k+1` labels in an `n`-vertex, `k`-regular graceful realization. -/
 theorem progression_card {n m k t : ℕ} [NeZero m] (s : Realization n m k)
@@ -56,26 +85,10 @@ theorem progression_card {n m k t : ℕ} [NeZero m] (s : Realization n m k)
     intro z hz
     obtain ⟨i,_,rfl⟩ := mem_image.mp hz
     exact inside i
-  have cap := subset_capacity s T sub
-  let f (j : ℕ) : Fin m := idx (m := m) (step * (j+1))
-  have theLengths : lengths T T ⊆ (range (t-1)).image f := by
-    intro d hd
-    obtain ⟨x,hx,y,hy,eq⟩ := (mem_filter.mp hd).2
+  have cap := progression_window s T sub base step (w := t) (by
+    intro x hx
     obtain ⟨i,_,rfl⟩ := mem_image.mp hx
-    obtain ⟨j,_,rfl⟩ := mem_image.mp hy
-    rw [formula, formula, Nat.dist_add_add_left, Nat.dist_mul_left] at eq
-    have hi := i.isLt
-    have hj := j.isLt
-    have small : Nat.dist i.val j.val < t := by unfold Nat.dist; omega
-    have nonzero : 0 < Nat.dist i.val j.val := by
-      by_contra! z
-      have : Nat.dist i.val j.val = 0 := by omega
-      simp [this] at eq
-    refine mem_image.mpr ⟨Nat.dist i.val j.val-1,mem_range.mpr (by omega),?_⟩
-    have cancel : Nat.dist i.val j.val - 1 + 1 = Nat.dist i.val j.val := by omega
-    simp only [f,cancel,eq,idx_succ]
-  have bound := (card_le_card theLengths).trans card_image_le
-  rw [card_range] at bound
+    exact ⟨i, formula i⟩)
   have size := card_le_card sub
   rw [card,s.card_marks] at size
   rw [card] at cap
@@ -100,6 +113,41 @@ theorem graph_progression_bound {n m k t : ℕ} [NeZero m]
     exact mem_image.mpr ⟨_,mem_univ _,rfl⟩
   exact progression_card s (fun i => f (vertices i)) base step positive formula ins
 
+/-- Distinct vertices whose labels occupy positions in a common progression
+satisfy the window bound for the original graph. -/
+theorem graph_progression_window {n m k t w : ℕ} [NeZero m]
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (f : Fin n → Mark m) (regular : G.IsRegularOfDegree k) (grace : Graceful15.GracefulOn G f)
+    (vertices : Fin t ↪ Fin n) (slots : Fin t → Fin w) (base step : ℕ)
+    (formula : ∀ i, (f (vertices i)).val = base + step*(slots i).val) :
+    t*k ≤ 2*(w-1) + (n-t)*t := by
+  classical
+  obtain ⟨inj,allEdges⟩ := (Graceful15.gracefulOn_iff_ordered G f).mp grace
+  obtain ⟨s,labels⟩ := realization_on_labels G f inj regular allEdges
+  let u := fun i => f (vertices i)
+  let T := univ.image u
+  have distinct : Function.Injective u := inj.comp vertices.injective
+  have card : T.card = t := by simp [T,card_image_of_injective _ distinct]
+  have sub : T ⊆ s.marks := by
+    intro x hx
+    obtain ⟨i,_,rfl⟩ := mem_image.mp hx
+    rw [labels]
+    exact mem_image.mpr ⟨vertices i,mem_univ _,rfl⟩
+  have cap := progression_window s T sub base step (w := w) (by
+    intro x hx
+    obtain ⟨i,_,rfl⟩ := mem_image.mp hx
+    exact ⟨slots i, formula i⟩)
+  simpa only [card] using cap
+
+/-- In the 243-edge case even twelve marks out of eighteen equally spaced
+positions are impossible. The occupied positions may have gaps. -/
+theorem no_twelve_in_eighteen_at_243 (G : SimpleGraph (Fin 27)) [DecidableRel G.Adj]
+    (f : Fin 27 → Mark 243) (regular : G.IsRegularOfDegree 18) (grace : Graceful15.GracefulOn G f)
+    (vertices : Fin 12 ↪ Fin 27) (slots : Fin 12 → Fin 18) (base step : ℕ)
+    (formula : ∀ i, (f (vertices i)).val = base + step*(slots i).val) : False := by
+  have cap := graph_progression_window G f regular grace vertices slots base step formula
+  norm_num at cap
+
 /-- Any labeling of a graph in the 243-edge question avoids eleven labels
 in arithmetic progression, regardless of their starting point or step. -/
 theorem no_eleven_at_243 (G : SimpleGraph (Fin 27)) [DecidableRel G.Adj]
@@ -109,6 +157,8 @@ theorem no_eleven_at_243 (G : SimpleGraph (Fin 27)) [DecidableRel G.Adj]
   have h := graph_progression_bound G f regular grace vertices base step positive formula
   omega
 
+#print axioms graph_progression_window
+#print axioms no_twelve_in_eighteen_at_243
 #print axioms progression_card
 #print axioms graph_progression_bound
 #print axioms no_eleven_at_243
