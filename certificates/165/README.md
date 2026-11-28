@@ -27,7 +27,7 @@ python3 joint/replay.py --census census --hard hard120202 --census-work census-w
 
 The [hard-branch generator](hard120202-compact-recipe.zip) regenerates 19,569 numerical proof files and 513 files combining them. Starting from a new extraction reproduced the original trace of 20,403,247 nodes and the ordered SHA-256 digest of all 20,082 generated sources. [Fresh regeneration record](hard-source-roundtrip.json)
 
-Fresh extraction verified all 24 Lean modules shared by the two published proofs. A separate run regenerated all 443 numerical groups and the 5,548 modules needed by the ordinary census, reproducing the source-tree digest for its graph theorem. [Shared source check](shared-sources.json) · [Census regeneration](cold-source-regeneration.json)
+Fresh extraction verified all 24 Lean modules shared by the two published proofs. A separate run regenerated all 443 numerical groups and the 5,548 modules needed by the ordinary census, reproducing the source-tree digest for its graph theorem. The published archives also reproduced the exact 947-row table when downloaded at a fixed GitHub revision. [Shared source check](shared-sources.json) · [Census regeneration](cold-source-regeneration.json) · [Public download and table check](public-download.json)
 
 | Input or output | SHA-256 |
 |---|---|

@@ -1,6 +1,7 @@
 {
-  "revision": "21d0fbdfefea728703d9e6e45ebddb4a6d5e51d1",
-  "completedUTC": "2026-11-28T21:36:28.775087+00:00",
+  "revision": "496703925dd3b479321ef755ef0bcd956225bf93",
+  "completedUTC": "2026-11-28T21:54:13.562035+00:00",
+  "sourceSHA256": "0f396a76cea3c50c7e8d3f506e9bdf69b5c18bc72c7d4e297266cf1e471112a4",
   "steps": [
     {
       "command": [
@@ -9,8 +10,8 @@
         "GracefulSearch",
         "Fixed243"
       ],
-      "seconds": 43.57,
-      "output": "atorics.SimpleGraph.DegreeSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Result.lean: imports `Mathlib.Data.Nat.Dist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Result.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n\u26a0 [6398/6406] Ran GroupCapacity:irArts\nwarning: FormalSearch/GroupCapacity.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n\u26a0 [6399/6406] Ran Fixed243:irArts\nwarning: Fixed243.lean: imports `Mathlib.Combinatorics.SimpleGraph.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Fixed243.lean: imports `Mathlib.Data.Nat.Dist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Fixed243.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n\u2139 [6400/6406] Built Minimum (2.6s)\ninfo: Minimum.lean:56:0: 'Graceful15.size_180' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Minimum.lean:57:0: 'Graceful15.minimum_of_ruler_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]\n\u2139 [6402/6406] Built GraphLabeling (1.0s)\ninfo: FormalSearch/GraphLabeling.lean:106:0: 'Graceful15.size_of_gracefulOn' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: FormalSearch/GraphLabeling.lean:107:0: 'Graceful15.unordered_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n\u2139 [6404/6406] Built ProgressionBound (2.2s)\ninfo: FormalSearch/ProgressionBound.lean:112:0: 'Graceful15.FormalSearch.ProgressionBound.progression_card' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: FormalSearch/ProgressionBound.lean:113:0: 'Graceful15.FormalSearch.ProgressionBound.graph_progression_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: FormalSearch/ProgressionBound.lean:114:0: 'Graceful15.FormalSearch.ProgressionBound.no_eleven_at_243' depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (6406 jobs)."
+      "seconds": 13.04,
+      "output": "the start of this file\nwarning: Fixed243.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n\u26a0 [6398/6406] Built Result (5.8s)\nwarning: Result.lean: imports `Mathlib.Combinatorics.SimpleGraph.DegreeSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Result.lean: imports `Mathlib.Data.Nat.Dist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Result.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n\u26a0 [6399/6406] Ran Result:irArts\nwarning: Result.lean: imports `Mathlib.Combinatorics.SimpleGraph.DegreeSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Result.lean: imports `Mathlib.Data.Nat.Dist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Result.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n\u2139 [6400/6406] Built Minimum (1.6s)\ninfo: Minimum.lean:56:0: 'Graceful15.size_180' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Minimum.lean:57:0: 'Graceful15.minimum_of_ruler_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]\n\u2139 [6402/6406] Built GraphLabeling (1.3s)\ninfo: FormalSearch/GraphLabeling.lean:106:0: 'Graceful15.size_of_gracefulOn' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: FormalSearch/GraphLabeling.lean:107:0: 'Graceful15.unordered_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n\u2139 [6404/6406] Built ProgressionBound (1.4s)\ninfo: FormalSearch/ProgressionBound.lean:160:0: 'Graceful15.FormalSearch.ProgressionBound.graph_progression_window' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: FormalSearch/ProgressionBound.lean:161:0: 'Graceful15.FormalSearch.ProgressionBound.no_twelve_in_eighteen_at_243' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: FormalSearch/ProgressionBound.lean:162:0: 'Graceful15.FormalSearch.ProgressionBound.progression_card' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: FormalSearch/ProgressionBound.lean:163:0: 'Graceful15.FormalSearch.ProgressionBound.graph_progression_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: FormalSearch/ProgressionBound.lean:164:0: 'Graceful15.FormalSearch.ProgressionBound.no_eleven_at_243' depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (6406 jobs)."
     },
     {
       "command": [
@@ -20,7 +21,7 @@
         "-v",
         "ProgressionBound"
       ],
-      "seconds": 5.29,
+      "seconds": 3.2,
       "output": "replaying ProgressionBound"
     },
     {
@@ -31,7 +32,7 @@
         "-v",
         "Fixed243"
       ],
-      "seconds": 7.4,
+      "seconds": 4.71,
       "output": "replaying Fixed243"
     }
   ]
