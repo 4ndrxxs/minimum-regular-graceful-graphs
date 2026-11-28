@@ -25,3 +25,5 @@ python3 scripts/replay_search.py --target rounds.CohortA --workers 2
 ```
 
 The declaration `Graceful15.FormalSearch.size_150_excluded` states that 150 cannot occur. The target `MinimumAfter150` proves that the minimum belongs to the two-element set consisting of 165 and 180. This statement and the 165-edge lower bound use only the ordinary Lean axioms. To select 180, the theorem `minimum_of_published_mark_bound` takes the published lower bound of 23 marks at length 165. It contradicts the 22 vertices that a 15-regular graph would have at this size. The 165-edge case has a separate partial kernel certificate. [Five declarations and their hypotheses](../../FormalSearch/MinimumAfter150.lean) · [165-edge certificate](../165/README.md)
+
+A separate check assembled the 4,149 fingerprinted proof objects with 29 rebuilt foundation modules. It rechecked all eight cohort declarations, both terminal graph-search modules, and the final minimum dichotomy using this import tree. [Dependency and kernel receipt](sealed-dependencies.json)
