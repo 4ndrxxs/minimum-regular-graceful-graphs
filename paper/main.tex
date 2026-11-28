@@ -18,9 +18,11 @@ We determine the least number of edges in a nonempty simple 15-regular
 graceful graph. An explicit labeling on 24 vertices attains 180 edges.
 The certificate specifies one edge for each difference by a default rule
 and 23 exceptions. Published minimum mark counts for complete sparse
-rulers exclude the four smaller possible orders. We also bound the
-number of vertex-label pairs having any prescribed sum in a regular
-graceful graph.
+rulers exclude the four smaller possible orders. Among the 12,259
+minimum rulers of length 180 up to reflection, exactly 1,682 admit
+a 15-regular choice of edges. We exhibit as many pairwise
+nonisomorphic graphs and give an equal-sum obstruction for general
+regular graceful graphs.
 \end{abstract}
 \maketitle
 
@@ -197,6 +199,62 @@ Seven equal-sum pairs would give \(\binom{7}{2}=21\), so every sum
 has at most six pairs. This necessary condition applies to each
 candidate labeling in the 165-edge case.
 
+\newpage
+\section{Which label sets attain the minimum?}
+
+Two sets of labels of length 180 are identified if one is the reflection
+of the other under \(x\mapsto180-x\). This operation preserves the
+length of every edge.
+
+\begin{theorem}\label{thm:catalogue}
+Up to reflection, exactly 1,682 sets of 24 labels in
+\(\{0,\ldots,180\}\) support a graceful 15-regular graph with 180 edges.
+There are at least 1,682 isomorphism classes of such graphs.
+\end{theorem}
+
+\begin{proof}
+Every candidate set is a complete 24-mark ruler, and 24 is the minimum
+mark count for length 180~\cite{rulers}. The exhaustive count of
+oriented minimum rulers at this length is 24,518~\cite{ruler-count}.
+Lines 260205--272463 of \texttt{bigsparse.txt} in Pegg's larger data
+archive~\cite{pegg-data} give 12,259 sets. Checking their 276 unordered
+pairs verifies that each set is complete. Sorting the resulting mark
+tuples and their reflections gives 24,518 \emph{distinct} oriented
+sets. These form a subset of the published family with the same finite
+cardinality, hence they exhaust it. In fact, reflection of a symmetric
+24-mark set has at most 12 fixed unordered pairs. Its 276 pairs would
+then realize at most \((276+12)/2=144\) distances.
+
+Fix one set. Initially \(P_d\) contains every pair of its marks at
+distance \(d\). Gracefulness requires exactly one edge from each
+\(P_d\). A positive certificate gives the lower
+endpoint of one edge per distance. We check its two endpoints and
+the 24 degrees. For a negative certificate assign integer weights
+\(h_i\) to the marks. Every regular selection would satisfy
+\[
+  15\sum_i h_i
+    =\sum_{\{i,j\}\ \mathrm{selected}}(h_i+h_j)
+    \le \sum_{d=1}^{180}\max_{\{i,j\}\in P_d}(h_i+h_j).
+\]
+A strict reverse inequality excludes the selection. A second test uses
+weights in \(\mathbb F_2\). If all candidates at each distance have the
+same endpoint sum \(b_d\), a selection requires
+\(\sum_d b_d=15\sum_i h_i\) in that field. For the remaining cases we
+split on whether a specified pair is selected at its distance and
+certify both branches. Independent integer verification of all records
+gives 1,682 selections, 5,577 direct weight obstructions, 4,934 direct
+parity obstructions and 66 exclusions by splitting.
+
+For each selected graph \(G\), form the sorted list of the numbers of
+triangles containing its individual vertices. An isomorphism preserves
+this list. All 1,682 lists differ. The accompanying
+\href{https://github.com/4ndrxxs/minimum-regular-graceful-graphs/tree/main/certificates/180}
+{certificates and verifier} reproduce both counts.
+\end{proof}
+
+The first count concerns label sets. A fixed label set may support
+several choices of edges, so the second count is a lower bound.
+
 \begin{thebibliography}{9}
 \bibitem{pegg-question} E. Pegg Jr., \emph{Graceful graphs with valence \(k\)},
 Mathematics Stack Exchange, May 31, 2019.
@@ -204,6 +262,10 @@ Mathematics Stack Exchange, May 31, 2019.
 \bibitem{pegg-data} E. Pegg Jr., \emph{Sparse ruler data}, Wolfram Community,
 October 20, 2022. The marks in \eqref{eq:marks} are on line 174618 of
 \texttt{sparsedata.txt}. \url{https://community.wolfram.com/t/sparse-ruler-data/20906}.
+The larger archive is at \url{https://mathpuzzle.com/bigsparse.zip}.
+\bibitem{ruler-count} P. Luschny, A. D. Robison, F. Schwartau and Y. Schr\"oder,
+\emph{Number of perfect rulers with length \(n\)}, OEIS A103300, numerical
+table at \(n=180\). \url{https://oeis.org/A103300/b103300.txt}.
 \bibitem{rulers} F. Schwartau, Y. Schr\"oder, L. Wolf and J. Schoebel,
 Large minimum redundancy linear arrays: systematic search of perfect and
 optimal rulers exploiting parallel processing, \emph{IEEE Open J. Antennas

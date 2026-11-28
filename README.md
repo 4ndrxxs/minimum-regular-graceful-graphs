@@ -15,6 +15,12 @@ Use the following 24 integers as vertex labels. They form a complete sparse rule
 
 For each distance, sort the possible pairs by their smaller endpoint. Choose the first pair, with the 23 exceptions in Table 1 of the paper. For example, at distance 3 the sixth pair is chosen, connecting 66 and 69. The resulting 180 edges give 15 neighbors at every vertex. The full list is ordered by increasing distance. [Edge list](data/degree-15.json) · [Rank rule and integer verifier](scripts/verify.py)
 
+### All label sets attaining the minimum
+
+Up to reflection, **exactly 1,682 vertex-label sets** can produce a 15-regular graceful graph with 180 edges. The larger version of Pegg’s data supplies 12,259 candidate sets. Taking their reflections gives 24,518 distinct oriented sets, equal to the published exhaustive count of 24-mark complete rulers of this length. We give a degree-15 edge selection for each of the 1,682 feasible sets and an obstruction for each of the 10,577 others. [Catalogue, certificates and verification instructions](certificates/180/README.md) · [Published ruler counts](https://oeis.org/A103300/b103300.txt)
+
+There are **at least 1,682 graphs up to isomorphism**. For each of our constructions count the triangles through each vertex and sort the 24 counts. All 1,682 lists differ, and relabeling the vertices preserves the list. One feasible label set may support multiple graphs. [Lean proof of the invariant](FormalSearch/ExtremalFamily.lean)
+
 ### Why 180 is the minimum
 
 If a nonempty simple graph has degree 15 everywhere, its vertex count must be at least 16. Counting the two endpoints of each edge gives $15v=2m$, so the vertex count is even. The only possible smaller orders are 16, 18, 20 and 22. In a graceful labeling the vertex labels would form a complete ruler of length $m$. Published exhaustive sparse-ruler results give the following minimum mark counts. [Schwartau, Schröder, Wolf and Schoebel](https://doi.org/10.1109/OJAP.2020.3043541) · [Archived data](https://doi.org/10.21227/cd4b-nb07) · [Numerical table](https://oeis.org/A046693/b046693.txt)
