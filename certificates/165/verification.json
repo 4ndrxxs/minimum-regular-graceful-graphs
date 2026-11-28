@@ -1,42 +1,42 @@
 {
   "aggregate": {
     "kernelReplay": true,
-    "module": "C22Fast29",
-    "oleanSHA256": "6458721969b2978b2e507a41eaef25b58d21a02aaf45b1fdd15cefb8b740d2b1",
-    "sha256": "53ffe9ff5e49ed34b1478b2222807658b966444e2d1950059e2a8fd9f41320af",
+    "module": "Census22Final",
+    "oleanSHA256": "95e853df98ee3b204838a540169ced949d217dbbccc2cfaf924537f88d1e19e7",
+    "sha256": "2cdfa3e0074f2bdb0616378469e67cb82ac09fb1c1e52ac68ece1eff4e00d984",
     "theoremAudit": {
-      "Graceful15.FormalSearch.BitTree.Census22.C22Fast29.counted": [
+      "Graceful15.FormalSearch.BitTree.Census22.Census22Final.counted": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "Graceful15.FormalSearch.BitTree.Census22.C22Fast29.excludes": [
+      "Graceful15.FormalSearch.BitTree.Census22.Census22Final.excludes": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "Graceful15.FormalSearch.BitTree.Census22.C22Fast29.remaining": [
+      "Graceful15.FormalSearch.BitTree.Census22.Census22Final.remaining": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "Graceful15.FormalSearch.BitTree.Census22.C22Fast29.remaining_count": [
+      "Graceful15.FormalSearch.BitTree.Census22.Census22Final.remaining_count": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ]
     },
-    "utc": "2026-11-28T21:27:48.161892+00:00"
+    "utc": "2026-11-28T21:38:59.742362+00:00"
   },
   "degree": 15,
   "directGraphExclusionCount": {
     "kernelReplay": true,
-    "module": "Census22StatementC22Fast29",
-    "oleanSHA256": "87b11d655e149a81a86365a3859bffa949298695a7e4956db8a93cbce7b1467e",
-    "sha256": "490844c15bce44ac41b87846431d6c1e5a21f9c3de11152922cc19c78904b223",
-    "sourceTreeSHA256": "5970e423934ac07107a1d3338a8fdd8b055baa5c38469522f270c3cd66efaac3",
+    "module": "Census22StatementCensus22Final",
+    "oleanSHA256": "b2a311d52306371ec383e2a9882a5ef53f01ebf4ed08a7b79b534885f3a49fb5",
+    "sha256": "6474bd6e98a2e144535376f900c1b0c9ede1b311b6aed87a53a954cb9f381ac1",
+    "sourceTreeSHA256": "9c984aad8f63e1af7ed04652e8a800ab69438c4163f01f531b5d6e3d92e19797",
     "theoremAudit": {
-      "Graceful15.FormalSearch.BitTree.Census22.Release.C22Fast29.exactGraphExclusions": [
+      "Graceful15.FormalSearch.BitTree.Census22.Release.Census22Final.exactGraphExclusions": [
         "Classical.choice",
         "Quot.sound",
         "propext"
@@ -46,26 +46,26 @@
   "edges": 165,
   "graph": {
     "kernelReplay": true,
-    "module": "Census22ReleaseC22Fast29",
-    "oleanSHA256": "c32bbe80513d02f74b4958945cda57b978fac89293070ed7a4840e63315f8507",
-    "sha256": "46d7d3d4fdee4a109788874319b4dbb708bc41e82720df0ee8746458b8983398",
+    "module": "Census22ReleaseCensus22Final",
+    "oleanSHA256": "0bc98bbc92ae98fa2bdc6fadbe278c0867227bb77a9f02cd684b67950ba41f24",
+    "sha256": "4fd745b9f337358623841413c927330fd816b3c86e6882e923f06138206a3bae",
     "theoremAudit": {
-      "Graceful15.FormalSearch.BitTree.Census22.Release.C22Fast29.covered": [
+      "Graceful15.FormalSearch.BitTree.Census22.Release.Census22Final.covered": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "Graceful15.FormalSearch.BitTree.Census22.Release.C22Fast29.graph": [
+      "Graceful15.FormalSearch.BitTree.Census22.Release.Census22Final.graph": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "Graceful15.FormalSearch.BitTree.Census22.Release.C22Fast29.realization": [
+      "Graceful15.FormalSearch.BitTree.Census22.Release.Census22Final.realization": [
         "Classical.choice",
         "Quot.sound",
         "propext"
       ],
-      "Graceful15.FormalSearch.BitTree.Census22.Release.C22Fast29.remaining": [
+      "Graceful15.FormalSearch.BitTree.Census22.Release.Census22Final.remaining": [
         "Classical.choice",
         "Quot.sound",
         "propext"
@@ -89,18 +89,18 @@
         16090856
       ]
     ],
-    "remainingNodes": 566572507,
-    "remainingReflectionClasses": 486
+    "remainingNodes": 565885535,
+    "remainingReflectionClasses": 476
   },
-  "oriented": 3129,
-  "remaining": 967,
+  "oriented": 3147,
+  "remaining": 949,
   "reproducibleSources": {
-    "aggregateClosure": "947de33c8b2105d608b5f4bdfe2c26042d8561b09e52e94ad777d9f53f0547fd",
-    "aggregateModules": 5325,
-    "completeReleaseClosure": "1fc88d34dfcc7abca93ca32169626be3633c20551c02323d1955c0cb1bd25d3e"
+    "aggregateClosure": "15a1b61dd53967c4012fb5bbd91820a91182e3b6d01766e13fbc5cbf49b67b81",
+    "aggregateModules": 5548,
+    "completeReleaseClosure": "f7a5054b77c455f436c7306692adfb3ef89a695d3c91a04f1c2b9f554e0bf9ff"
   },
   "sixPairs": 6,
-  "stage": "C22Fast29",
+  "stage": "Census22Final",
   "total": 4096,
   "vertices": 22
 }
