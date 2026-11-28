@@ -1,0 +1,20 @@
+{
+  "stage": "Census22Final",
+  "oriented": 3147,
+  "remaining": 949,
+  "total": 4096,
+  "sourceTreeSHA256": "15a1b61dd53967c4012fb5bbd91820a91182e3b6d01766e13fbc5cbf49b67b81",
+  "sourceTreeWithGraphSHA256": "15a1b61dd53967c4012fb5bbd91820a91182e3b6d01766e13fbc5cbf49b67b81",
+  "graphModule": "Census22ReleaseCensus22Final",
+  "graphWrapperSHA256": "4fd745b9f337358623841413c927330fd816b3c86e6882e923f06138206a3bae",
+  "releaseSourceTreeSHA256": "f7a5054b77c455f436c7306692adfb3ef89a695d3c91a04f1c2b9f554e0bf9ff",
+  "moduleCount": 5548,
+  "kernelReplay": false,
+  "publicStatementModule": "Census22StatementCensus22Final",
+  "publicStatementSourceTreeSHA256": "9c984aad8f63e1af7ed04652e8a800ab69438c4163f01f531b5d6e3d92e19797",
+  "freshSource": true,
+  "groups": 443,
+  "sourceArchiveSHA256": "bfacc573c8c24dc97b9f99bb0614696a1d2cbb6d35d2d338905b74cd59b42183",
+  "seconds": 108.71,
+  "completedUTC": "2026-11-28T21:50:00.079123+00:00"
+}

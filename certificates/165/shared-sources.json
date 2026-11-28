@@ -1,0 +1,13 @@
+{
+  "stage": "Census22Final",
+  "archive": "Census22Final-plus-120202-3dc2d87c1853-source.tar.gz",
+  "archiveSHA256": "3dc2d87c1853b894d566267297e3df333c8d5ac1e826a6ea8c15ec122b31a84b",
+  "ordinaryTrunkExcluded": 3147,
+  "overallExcluded": 3149,
+  "overallRemaining": 947,
+  "actualTableSHA256": "4f6ef557fe7d395eb8073789be34a5a044695829269f1420c696745c6c6d7e1c",
+  "matchedSharedLeanModules": 24,
+  "publicSourceAudit": true,
+  "hardCompactArchive": "hard120202-compact-recipe.zip",
+  "hardCompactSHA256": "18df047eb23a59a4302ef5cbd8d7c50c855d3cb47fdc245dc45e3817ed7c24ce"
+}

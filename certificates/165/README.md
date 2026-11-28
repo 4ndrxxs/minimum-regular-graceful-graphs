@@ -17,7 +17,7 @@ tar -xzf "$proofs/remaining-proof.tar.gz" -C joint
 unzip -q "$proofs/hard120202-compact-recipe.zip"
 (cd hard120202 && sha256sum --check --quiet SHA256SUMS && python3 regenerate.py)
 (cd joint && sha256sum --check --quiet SHA256SUMS)
-python3 joint/replay.py --census census --hard hard120202 --census-archive "$proofs/source.tar.gz" --audit-only
+python3 joint/replay.py --census census --hard hard120202 --census-archive "$proofs/source.tar.gz" --hard-compact "$proofs/hard120202-compact-recipe.zip" --audit-only
 python3 census/replay.py Census22Final --jobs 4 --work census-work
 python3 hard120202/prepare_replay.py census hard-work
 make -s -f hard-work/replay.mk -j4 primitives
@@ -27,9 +27,11 @@ python3 joint/replay.py --census census --hard hard120202 --census-work census-w
 
 The [hard-branch generator](hard120202-compact-recipe.zip) regenerates 19,569 numerical proof files and 513 files combining them. Starting from a new extraction reproduced the original trace of 20,403,247 nodes and the ordered SHA-256 digest of all 20,082 generated sources. [Fresh regeneration record](hard-source-roundtrip.json)
 
+Fresh extraction verified all 24 Lean modules shared by the two published proofs. A separate run regenerated all 443 numerical groups and the 5,548 modules needed by the ordinary census, reproducing the source-tree digest for its graph theorem. [Shared source check](shared-sources.json) · [Census regeneration](cold-source-regeneration.json)
+
 | Input or output | SHA-256 |
 |---|---|
 | [Main census source](source.tar.gz) | `bfacc573c8c24dc97b9f99bb0614696a1d2cbb6d35d2d338905b74cd59b42183` |
 | Hard-branch generator | `18df047eb23a59a4302ef5cbd8d7c50c855d3cb47fdc245dc45e3817ed7c24ce` |
-| [Joint proof source](remaining-proof.tar.gz) | `bb81820498e81f5acf5e5a9072b22366be1507230f277d7aefae2e7669392d4c` |
+| [Joint proof source](remaining-proof.tar.gz) | `3dc2d87c1853b894d566267297e3df333c8d5ac1e826a6ea8c15ec122b31a84b` |
 | Remaining table | `4f6ef557fe7d395eb8073789be34a5a044695829269f1420c696745c6c6d7e1c` |
