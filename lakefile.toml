@@ -1,0 +1,13 @@
+name = "MinimumRegularGracefulGraphs"
+version = "0.1.0"
+defaultTargets = ["GracefulGraphs"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "GracefulGraphs"
+roots = ["Result", "Minimum", "Calibrations", "Bounds"]
+globs = ["Result", "Minimum", "Calibrations", "Bounds"]

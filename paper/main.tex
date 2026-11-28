@@ -1,0 +1,166 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,top=22mm,bottom=24mm,left=25mm,right=25mm]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={The minimum size of a 15-regular graceful graph},
+  pdfauthor={4ndrxxs},pdfsubject={Graceful graph labeling}}
+\newtheorem{theorem}{Theorem}
+\title[The minimum size of a 15-regular graceful graph]{The minimum size of a 15-regular graceful graph}
+\author{\textnormal{\lowercase{4ndrxxs}}}
+\date{}
+\keywords{Graceful labeling, regular graph, sparse ruler}
+\subjclass[2020]{05C78}
+
+\begin{document}
+\begin{abstract}
+We determine the least number of edges in a nonempty simple 15-regular
+graceful graph. An explicit labeling on 24 vertices attains 180 edges.
+The certificate specifies one edge for each difference by a default rule
+and 23 exceptions. Published minimum mark counts for complete sparse
+rulers exclude the four smaller possible orders.
+\end{abstract}
+\maketitle
+
+\section{An edge for each difference}
+
+A \emph{graceful labeling} of a graph with \(m\) edges is an injection
+\(f\colon V\to\{0,\ldots,m\}\) for which the differences
+\(\lvert f(u)-f(v)\rvert\), over its edges \(\{u,v\}\), take every
+value \(1,\ldots,m\). Pegg asked for the minimum size of a regular
+graceful graph of given degree and predicted 180 edges for degree
+15~\cite{pegg-question}.
+
+\begin{theorem}\label{thm:minimum}
+The minimum number of edges in a nonempty finite simple 15-regular
+graceful graph is 180.
+\end{theorem}
+
+The vertices carry their own labels. We use the following 24-point
+ruler from Pegg's data~\cite{pegg-data}.
+\begin{equation}\label{eq:marks}
+\begin{aligned}
+S=\{&0,1,2,3,4,57,60,63,66,69,126,129,\\
+    &134,139,144,149,154,159,164,169,174,176,178,180\}.
+\end{aligned}
+\end{equation}
+For \(1\le d\le180\), list \(C_d=\{a\in S:a+d\in S\}\) in increasing
+order. Let \(r(d)=1\) except at the distances in Table~\ref{tab:ranks}.
+If \(a_d\) is the \(r(d)\)-th entry of \(C_d\), include the edge
+\(\{a_d,a_d+d\}\). At \(d=3\), the sixth entry in
+\(C_3=(0,1,57,60,63,66,126)\) gives the edge \(\{66,69\}\).
+
+\begin{table}[h]
+\centering
+\caption{Distances at which the chosen lower endpoint differs from the first entry of \(C_d\).}
+\label{tab:ranks}
+\begin{tabular}{@{}cl@{}}
+\toprule
+\(r(d)\) & Distances \(d\)\\
+\midrule
+2 & \(2,4,12,56,68,117,125,126,172,175,177\)\\
+3 & \(6,35,57,65,176\)\\
+4 & \(30,60,63\)\\
+5 & \(20\)\\
+6 & \(3\)\\
+7 & \(15\)\\
+8 & \(10\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Of the 180 distances, 138 have only one candidate edge. For the others,
+choosing the representatives amounts to a binary feasibility problem.
+Write \(x_{\{a,b\}}\) for the variable indicating that \(\{a,b\}\) is
+chosen. The constraints on the representatives and their endpoints are
+\[
+  \sum_{a\in C_d}x_{\{a,a+d\}}=1\quad(1\le d\le180),
+  \qquad
+  \sum_{b\in S\setminus\{v\}}x_{\{v,b\}}=15\quad(v\in S).
+\]
+
+\newpage
+\section{Verification and the lower bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:minimum}]
+Every selected pair has its prescribed positive difference, so the
+edges are distinct and contain no loops. To check the indices and
+degrees, let \(L(v)\) count the edges having lower endpoint \(v\), and
+let \(U(v)\) count those having upper endpoint \(v\). Start both counts
+at zero. The following calculation on \eqref{eq:marks} and
+Table~\ref{tab:ranks} gives Table~\ref{tab:degree}. In the pseudocode,
+list indices start at one.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\textbf{for} \(d=1,\ldots,180\) \textbf{do}\\
+\quad \(C\gets\) the elements \(a\) of \(S\) with \(a+d\in S\), in increasing order\\
+\quad \textbf{assert} \(1\le r(d)\le |C|\)\\
+\quad \(a\gets C[r(d)]\)\\
+\quad \(L(a)\gets L(a)+1\), \qquad \(U(a+d)\gets U(a+d)+1\)
+\end{tabular}
+\end{center}
+
+\begin{table}[h]
+\centering
+\caption{Incidences at the 24 marks. Each column gives \(L(v)+U(v)=15\).}
+\label{tab:degree}
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+\(v\)&0&1&2&3&4&57&60&63&66&69&126&129\\
+\(L(v)\)&15&14&15&14&15&12&12&13&12&11&11&7\\
+\(U(v)\)&0&1&0&1&0&3&3&2&3&4&4&8\\
+\midrule
+\(v\)&134&139&144&149&154&159&164&169&174&176&178&180\\
+\(L(v)\)&3&4&4&4&3&4&4&2&1&0&0&0\\
+\(U(v)\)&12&11&11&11&12&11&11&13&14&15&15&15\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus every vertex has degree 15. The identity labeling on \(S\) is
+injective and assigns the 180 edges the differences \(1,\ldots,180\).
+
+For the lower bound, let \(n\) and \(m\) be the numbers of vertices
+and edges of any nonempty finite simple 15-regular graceful graph.
+Simplicity gives \(n\ge16\), and \(2m=15n\) forces \(n\) to be even.
+The edge of weight \(m\) forces the labels \(0\) and \(m\). Taken
+together, the \(n\) labels form a complete ruler of length \(m\),
+since each distance from 1 to \(m\) occurs between two of them.
+If \(M(m)\) is the minimum number of marks on such a ruler,
+then \(n\ge M(m)\). For \(m<180\), the exhaustive sparse-ruler
+calculations of Schwartau, Schr\"oder, Wolf and Schoebel~\cite{rulers}
+give \(M(m)\) for each of the four candidate orders.
+\[
+\begin{array}{@{}lrrrr@{}}
+\toprule
+n &16&18&20&22\\
+m=15n/2 &120&135&150&165\\
+M(m) &19&21&22&23\\
+\bottomrule
+\end{array}
+\]
+In each column \(n<M(m)\), which eliminates every smaller edge count.
+\end{proof}
+
+The accompanying Lean~4 proof checks the 24-vertex construction in
+mathlib's \texttt{SimpleGraph}. The four values of \(M(m)\) used in the
+lower bound come from the published exhaustive computations.
+
+\begin{thebibliography}{9}
+\bibitem{pegg-question} E. Pegg Jr., \emph{Graceful graphs with valence \(k\)},
+Mathematics Stack Exchange, May 31, 2019.
+\url{https://math.stackexchange.com/q/3246000}.
+\bibitem{pegg-data} E. Pegg Jr., \emph{Sparse ruler data}, Wolfram Community,
+October 20, 2022. The marks in \eqref{eq:marks} are on line 174618 of
+\texttt{sparsedata.txt}. \url{https://community.wolfram.com/t/sparse-ruler-data/20906}.
+\bibitem{rulers} F. Schwartau, Y. Schr\"oder, L. Wolf and J. Schoebel,
+Large minimum redundancy linear arrays: systematic search of perfect and
+optimal rulers exploiting parallel processing, \emph{IEEE Open J. Antennas
+Propag.} \textbf{2} (2021), 79--85.
+\href{https://doi.org/10.1109/OJAP.2020.3043541}{doi:10.1109/OJAP.2020.3043541}.
+See the authors' \href{https://doi.org/10.21227/cd4b-nb07}{archived search results}
+and the numerical table in
+\href{https://oeis.org/A046693/b046693.txt}{OEIS A046693}.
+\end{thebibliography}
+\end{document}
