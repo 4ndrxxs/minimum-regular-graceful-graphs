@@ -9,7 +9,7 @@
 #include <iostream>
 #include <string>
 
-using Bits = std::bitset<192>;
+using Bits = std::bitset<256>;
 struct State {
     Bits marks, reflected, distances;
     int count = 0;
@@ -83,7 +83,7 @@ int main(int argc, char **argv) {
     if (argc < 3) {std::cerr << "usage: prefix V L [node limit] [fixed prefix (0,1=L,2=R,3=both)] [degree]\n"; return 2;}
     const int n=std::atoi(argv[1]), l=std::atoi(argv[2]);
     const int deg = argc > 5 ? std::atoi(argv[5]) : 15;
-    if (n < 2 || n > 32 || l < 2 || l >= 192 || deg < 0 || deg >= n) return 2;
+    if (n < 2 || n > 32 || l < 2 || l >= 256 || deg < 0 || deg >= n) return 2;
     std::uint64_t limit = argc > 3 ? std::stoull(argv[3]) : UINT64_MAX;
     Search h{n,l,deg,limit};
     if (argc > 4) h.prefix=argv[4];

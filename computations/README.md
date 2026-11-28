@@ -1,4 +1,4 @@
-# Lower bounds for valence 15
+# Computational lower bounds for regular graceful graphs
 
 For a nonempty simple 15-regular graph, the number of vertices is even and at least 16, and the number of edges is 15 times half the order. The four possible orders below 24 are therefore 16, 18, 20 and 22.
 
@@ -27,7 +27,7 @@ The implementation applies this second rule when \(r\le6\). It records a possibl
 
 The last line sums 4,096 separately executed depth-six prefixes and includes repeated checks in their common ancestors. The largest shard visited 817,948,153 nodes. Its prefix was `120202`, where each digit denotes neither (0), left (1), right (2), or both (3). `v22-shards.txt` records the full list of six-digit assignments, their node counts and their survivor counts. A control run on the positions of the 24-mark, 180-edge witness retained one survivor.
 
-From this directory on Linux, a fresh run uses the following commands. The last argument to the Python script is a fresh output file. Its existing rows are treated as completed work when resuming a run.
+From this directory on Linux, a fresh run uses the following commands. The script records the graph parameters, prefix depth and executable digest next to the output file. It checks these on resumption and replays legacy rows that predate this record.
 
 ```sh
 g++ -O3 -std=c++20 -march=native prefix.cpp -o /tmp/graceful15-prefix
@@ -38,4 +38,21 @@ python3 enumerate.py /tmp/graceful15-prefix 22 165 /tmp/fresh-shards.txt --jobs 
 LC_ALL=C sort -k1,1 /tmp/fresh-shards.txt | cmp - v22-shards.txt
 ```
 
-The shard counts are a reproducibility record from the C++ program. Formalizing the decision tree and replaying it in Lean requires additional work.
+The shard counts record the C++ search. The accompanying Lean certificates give separate graph-level conclusions. [165-edge formal certificate](../certificates/165/README.md)
+
+## Degree 17
+
+At degree 17 the same tests limit each future vertex to 17 incidences. The three searches below finished with zero surviving branches. The program also retained the known degree-15 and degree-17 witnesses when given their marks. For the remaining candidate, 204 edges on 24 vertices, the paper uses the published minimum of 25 ruler marks. [Search results and witness controls](degree17.json) · [Paper, Section 3](../paper/main.pdf)
+
+| Vertices | Required edges | C++ node visits | Surviving branches |
+|---:|---:|---:|---:|
+| 18 | 153 | 16 | 0 |
+| 20 | 170 | 2,461,759 | 0 |
+| 22 | 187 | 1,807,971,155 | 0 |
+
+```sh
+g++ -O3 -std=c++20 -march=native prefix.cpp -o /tmp/graceful17-prefix
+/tmp/graceful17-prefix 18 153 18446744073709551615 '' 17
+/tmp/graceful17-prefix 20 170 18446744073709551615 '' 17
+/tmp/graceful17-prefix 22 187 18446744073709551615 '' 17
+```

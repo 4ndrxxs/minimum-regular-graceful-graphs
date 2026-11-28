@@ -9,8 +9,8 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "GracefulGraphs"
-roots = ["Result", "Minimum", "Calibrations", "Bounds", "Shenzhen", "StructuralBounds", "Degree17"]
-globs = ["Result", "Minimum", "Calibrations", "Bounds", "Shenzhen", "StructuralBounds", "Degree17"]
+roots = ["Result", "Minimum", "Calibrations", "Bounds", "Shenzhen", "StructuralBounds", "Degree17", "Degree17Bounds"]
+globs = ["Result", "Minimum", "Calibrations", "Bounds", "Shenzhen", "StructuralBounds", "Degree17", "Degree17Bounds"]
 
 [[lean_lib]]
 name = "GracefulSearch"

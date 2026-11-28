@@ -1,0 +1,36 @@
+{
+  "revision": "5c64fb7e1f51dd3b2147402b3d8e491f620eeedf",
+  "completedUTC": "2026-11-28T20:45:46.601737+00:00",
+  "steps": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "Degree17"
+      ],
+      "seconds": 191.98,
+      "output": "\u26a0 [6388/6395] Built Result (60s)\nwarning: Result.lean: imports `Mathlib.Combinatorics.SimpleGraph.DegreeSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Result.lean: imports `Mathlib.Data.Nat.Dist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Result.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n\u26a0 [6389/6395] Ran Result:irArts\nwarning: Result.lean: imports `Mathlib.Combinatorics.SimpleGraph.DegreeSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Result.lean: imports `Mathlib.Data.Nat.Dist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Result.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n\u2139 [6390/6395] Built Minimum (20s)\ninfo: Minimum.lean:56:0: 'Graceful15.size_180' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Minimum.lean:57:0: 'Graceful15.minimum_of_ruler_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]\n\u2139 [6392/6395] Built GraphLabeling (10s)\ninfo: FormalSearch/GraphLabeling.lean:106:0: 'Graceful15.size_of_gracefulOn' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: FormalSearch/GraphLabeling.lean:107:0: 'Graceful15.unordered_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n\u2139 [6394/6395] Built Degree17 (82s)\ninfo: Degree17.lean:151:0: 'Graceful17.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Degree17.lean:152:0: 'Graceful17.size_221' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Degree17.lean:153:0: 'Graceful17.minimum_of_ruler_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (6395 jobs)."
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "leanchecker",
+        "-v",
+        "Degree17"
+      ],
+      "seconds": 69.0,
+      "output": "replaying Degree17"
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "-O",
+        "scripts/verify_degree17.py"
+      ],
+      "seconds": 0.49,
+      "output": "Vertex count: 26\nEdge count: 221\nSorted degree multiset: [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17]\nDistinct edge lengths: 221\n\nAll checks passed."
+    }
+  ]
+}

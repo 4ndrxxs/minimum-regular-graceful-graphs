@@ -19,7 +19,9 @@ For each distance, sort the possible pairs by their smaller endpoint. Choose the
 
 Pegg's extended archive supplies a 26-mark ruler of length 221. On this ruler the first available pair at every distance, with 17 explicit exceptions, gives each vertex exactly 17 neighbors. Lean verifies injectivity, regularity, the edge count and the unique occurrence of every length on the graph's unordered edges. [Degree-17 Lean proof](Degree17.lean) · [Labels, edges and rank exceptions](data/degree-17.json) · [Source ruler, line 332691](https://mathpuzzle.com/bigsparse.zip)
 
-The identity $17v=2m$ and simplicity leave four smaller candidates. Their vertex counts are 18, 20, 22 and 24, with edge counts 153, 170, 187 and 204. The corresponding published minimum ruler sizes are 21, 23, 24 and 25 marks. Each candidate has too few vertices. The Lean minimum theorem states the four ruler exclusions as hypotheses. Two additional kernels, Nanoda and Lean4Lean, independently verified the full proof export of the construction. [Theorem and proof](paper/main.pdf) · [Published ruler enumeration](https://doi.org/10.1109/OJAP.2020.3043541) · [Verification receipt](certificates/221/verification.json)
+The identity $17v=2m$ and simplicity leave four smaller candidates. Their vertex counts are 18, 20, 22 and 24, with edge counts 153, 170, 187 and 204. The published minimum ruler sizes are 21, 23, 24 and 25 marks, respectively. Each candidate has too few vertices. Lean excludes the 153- and 170-edge cases directly by integer inequalities. Its minimum theorem then needs just the two published exclusions at 187 and 204. [Lower-bound theorems](Degree17Bounds.lean) · [Kernel replay](certificates/221/lower-bounds.json) · [Published ruler enumeration](https://doi.org/10.1109/OJAP.2020.3043541)
+
+Nanoda and Lean4Lean independently checked the proof export of the 221-edge construction. A clean checkout reproduced the build and the edge counts. [Construction checks](certificates/221/verification.json) · [Fresh-checkout record](certificates/221/public-checkout.json)
 
 ### All label sets attaining the degree-15 minimum
 
@@ -42,7 +44,7 @@ If a nonempty simple graph has degree 15 everywhere, its vertex count must be at
 
 Each row requires more distinct labels than the graph has vertices. This excludes every smaller size. We also checked the four cases independently with a degree-constrained exhaustive search. For 22 vertices and 165 edges it covered all 4,096 initial assignments used to split the search. The code, pruning argument and per-assignment counts are available to repeat the computation. [Independent computation](computations/README.md)
 
-The separate Lean search for 22 vertices publishes its exact count of excluded endpoint patterns and a theorem describing where any hypothetical labeling would have to occur. [Current 165-edge certificate and reproduction instructions](certificates/165/README.md)
+The separate Lean search for 22 vertices counts the endpoint patterns it excludes. Two short tests alone settle 2,264 of the 4,096 patterns. A label at distance at least 159 from another must belong to one of the two end intervals of length six. Those intervals together admit only 19 distinct internal edge lengths, which prevents them from containing eleven vertices of degree 15. [Current 165-edge certificate](certificates/165/README.md) · [The two endpoint tests and their overlap](certificates/165/endpoint-argument.md)
 
 ### A restriction on the vertex labels
 
@@ -66,6 +68,7 @@ lake env leanchecker -v Bounds
 lake env leanchecker -v StructuralBounds
 lake env leanchecker -v Shenzhen
 lake env leanchecker -v Degree17
+lake env leanchecker -v Degree17Bounds
 python scripts/verify.py
 python scripts/claude_check.py
 python scripts/verify_degree17.py

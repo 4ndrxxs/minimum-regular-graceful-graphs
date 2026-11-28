@@ -1,0 +1,14 @@
+{
+  "completedUTC": "2026-11-28T21:01:18.427433+00:00",
+  "sourceSha256": "c09c5f757a790da457e46edd062c96682c8a3f8c135c63a69f6de13016c750ba",
+  "objectSha256": "e34f4f0d1a5e2ce19296080fd6c26353c9b9dffbc7c6a26c05882f3e98c1f47b",
+  "build": {
+    "seconds": 435.46,
+    "output": "'Graceful17.noRuler153' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Graceful17.noRuler170' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Graceful17.small_size_cases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Graceful17.minimum_of_two_ruler_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "replay": {
+    "seconds": 288.08,
+    "output": "replaying Degree17Bounds"
+  },
+  "axioms": "'Graceful17.noRuler153' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Graceful17.noRuler170' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Graceful17.small_size_cases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Graceful17.minimum_of_two_ruler_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

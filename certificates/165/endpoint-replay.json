@@ -1,0 +1,32 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "sourceTreeSHA256": "fff944b076b8762cb02ed3cec3c19763fa25b5ea07a0908680da61ccfba499ab",
+  "kernelReplay": true,
+  "orientedExcluded": 2264,
+  "orientedRemaining": 1832,
+  "axioms": {
+    "Graceful15.FormalSearch.BitTree.EndpointLocal.maskCorrect": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Graceful15.FormalSearch.BitTree.EndpointLocal.maskCounts": [
+      "propext"
+    ],
+    "Graceful15.FormalSearch.BitTree.EndpointLocal.cardinality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Graceful15.FormalSearch.BitTree.EndpointLocal.exactGraphExclusions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archive": "EndpointLocal2264-fff944b076b8-source.tar.gz",
+  "archiveSHA256": "71e5a74e4125f24161d7acf1eb24981f74cb00b4970a3cbf4126fff9dbc1c0f5",
+  "sourceModules": 19,
+  "coldWorkspace": "endpoint-local2264-71e5a74e4125",
+  "publicDependencyCacheOnly": true
+}
