@@ -18,7 +18,9 @@ We determine the least number of edges in a nonempty simple 15-regular
 graceful graph. An explicit labeling on 24 vertices attains 180 edges.
 The certificate specifies one edge for each difference by a default rule
 and 23 exceptions. Published minimum mark counts for complete sparse
-rulers exclude the four smaller possible orders.
+rulers exclude the four smaller possible orders. We also bound the
+number of vertex-label pairs having any prescribed sum in a regular
+graceful graph.
 \end{abstract}
 \maketitle
 
@@ -143,9 +145,57 @@ M(m) &19&21&22&23\\
 In each column \(n<M(m)\), which eliminates every smaller edge count.
 \end{proof}
 
-The accompanying Lean~4 proof checks the 24-vertex construction in
-mathlib's \texttt{SimpleGraph}. The four values of \(M(m)\) used in the
-lower bound come from the published exhaustive computations.
+The accompanying \href{https://github.com/4ndrxxs/minimum-regular-graceful-graphs}
+{Lean~4 development} checks the construction in mathlib's
+\texttt{SimpleGraph} and independently excludes the first two smaller
+orders by inequalities. It also includes the proofs in the next section.
+
+\newpage
+\section{An obstruction from equal sums}
+
+A ruler supplies the possible edge lengths. Regularity constrains which
+pairs of marks can be chosen together. The following bound counts all
+unordered pairs of distinct marks with a given sum, whether or not the
+pair is an edge.
+
+\begin{theorem}\label{thm:reflected}
+Let a nonempty finite simple \(k\)-regular graph on \(n\) vertices have
+a graceful labeling. Put \(c=n-1-k\). For any integer \(s\), let \(t\)
+be the number of unordered pairs of distinct vertex labels with sum
+\(s\). Then \(t\le c+1\). If \(t=c+1\), then \(\binom{t}{2}\) is even.
+\end{theorem}
+
+\begin{proof}
+Write the pairs as \(\{a_i,b_i\}\), with \(a_i<b_i\) and
+\(b_i=s-a_i\). They are disjoint because a label determines its
+partner. For two distinct indices \(i,j\), reflection in \(s/2\)
+partitions the four possible edges between the pairs into
+\[
+ \bigl\{\{a_i,a_j\},\{b_i,b_j\}\bigr\},\qquad
+ \bigl\{\{a_i,b_j\},\{a_j,b_i\}\bigr\}.
+\]
+The two edges within each class have the same length, so at least one
+edge per class is absent. For fixed \(i\), these absences use at least
+\(2(t-1)\) of the \(2c\) omitted incidences at \(a_i,b_i\). This proves
+the bound when \(t>0\), and \(t=0\) is immediate.
+
+Suppose \(t=c+1\). Equality exhausts the omitted incidences at every
+paired label. Its partner edge and all edges to unpaired labels are
+present. Exactly one edge is absent from each of the two displayed
+classes. In particular, each unordered pair of indices contributes
+one absent edge from a lower endpoint to an upper endpoint.
+Let \(L\) count absent edges between two lower endpoints.
+The sum of the omitted degrees at the \(t\) lower endpoints is
+\[
+  tc=2L+\binom{t}{2}.
+\]
+Since \(tc=t(t-1)\) is even, so is \(\binom{t}{2}\).
+\end{proof}
+
+For the candidate order \(n=22\) with \(k=15\) we have \(c=6\).
+Seven equal-sum pairs would give \(\binom{7}{2}=21\), so every sum
+has at most six pairs. This necessary condition applies to each
+candidate labeling in the 165-edge case.
 
 \begin{thebibliography}{9}
 \bibitem{pegg-question} E. Pegg Jr., \emph{Graceful graphs with valence \(k\)},

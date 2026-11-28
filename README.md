@@ -1,6 +1,6 @@
 # The minimum size of a 15-regular graceful graph
 
-**Theorem.** A nonempty finite simple 15-regular graceful graph has at least **180 edges**. The bound is attained on **24 vertices**. Ed Pegg Jr. predicted this value in 2019 when he asked for the smallest graceful graphs of each degree. [Original question](https://math.stackexchange.com/questions/3246000/graceful-graphs-with-valence-k) · [Two-page proof (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
+**Theorem.** A nonempty finite simple 15-regular graceful graph has at least **180 edges**. The bound is attained on **24 vertices**. Ed Pegg Jr. predicted this value in 2019 when he asked for the smallest graceful graphs of each degree. [Original question](https://math.stackexchange.com/questions/3246000/graceful-graphs-with-valence-k) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 ### The construction
 
@@ -28,6 +28,10 @@ If a nonempty simple graph has degree 15 everywhere, its vertex count must be at
 
 Each row requires more distinct labels than the graph has vertices. This excludes every smaller size. We also checked the four cases independently with a degree-constrained exhaustive search. For 22 vertices and 165 edges it covered all 4,096 initial assignments used to split the search. The code, pruning argument and per-assignment counts are available to repeat the computation. [Independent computation](computations/README.md)
 
+### A restriction on the vertex labels
+
+In any regular graceful graph, let $c$ be the number of other vertices to which a given vertex is not joined. At most $c+1$ unordered pairs of distinct labels can have the same sum. If a sum occurs on exactly $t=c+1$ pairs, then $\binom{t}{2}$ is even. On 22 vertices with degree 15 this rules out seven such pairs, since $\binom{7}{2}=21$. The Lean theorem counts pairs of actual labels in the given graph, including pairs with no edge. [Theorem for simple graphs](StructuralBounds.lean) · [Parity proof](FormalSearch/SymmetricPairsParity.lean)
+
 ### Formal proof and reproduction
 
 `Graceful15.exists_graceful_regular_graph` constructs a mathlib `SimpleGraph (Fin 24)`. Its conclusions include the exact edge count, degree at every vertex, label injectivity and exactly one unordered edge per positive difference through 180. An edge is represented by its endpoints in increasing vertex order. [Lean construction](Result.lean)
@@ -43,6 +47,8 @@ lake env leanchecker -v Result
 lake env leanchecker -v Minimum
 lake env leanchecker -v Calibrations
 lake env leanchecker -v Bounds
+lake env leanchecker -v StructuralBounds
+lake env leanchecker -v Shenzhen
 python scripts/verify.py
 python scripts/claude_check.py
 ```
