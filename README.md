@@ -1,8 +1,8 @@
-# The minimum size of a 15-regular graceful graph
+# Minimum sizes of regular graceful graphs
 
-**Theorem.** A nonempty finite simple 15-regular graceful graph has at least **180 edges**. The bound is attained on **24 vertices**. Ed Pegg Jr. predicted this value in 2019 when he asked for the smallest graceful graphs of each degree. [Original question](https://math.stackexchange.com/questions/3246000/graceful-graphs-with-valence-k) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
+**Theorem.** The smallest nonempty finite simple graceful graph of degree 15 has **180 edges on 24 vertices**. At degree 17 the minimum is **221 edges on 26 vertices**. Each graph is regular, so every vertex has the prescribed degree. Ed Pegg Jr. predicted both values in 2019. Explicit edge selections attain them, and published minimum-mark counts for sparse rulers exclude every smaller admissible size. [Original question](https://math.stackexchange.com/questions/3246000/graceful-graphs-with-valence-k) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
-### The construction
+### The degree-15 construction
 
 A graceful labeling assigns distinct integers between 0 and the number of edges to the vertices. Subtract the smaller endpoint label from the larger on every edge. Each difference from 1 to the number of edges must occur exactly once.
 
@@ -15,7 +15,13 @@ Use the following 24 integers as vertex labels. They form a complete sparse rule
 
 For each distance, sort the possible pairs by their smaller endpoint. Choose the first pair, with the 23 exceptions in Table 1 of the paper. For example, at distance 3 the sixth pair is chosen, connecting 66 and 69. The resulting 180 edges give 15 neighbors at every vertex. The full list is ordered by increasing distance. [Edge list](data/degree-15.json) · [Rank rule and integer verifier](scripts/verify.py)
 
-### All label sets attaining the minimum
+### The degree-17 construction
+
+Pegg's extended archive supplies a 26-mark ruler of length 221. On this ruler the first available pair at every distance, with 17 explicit exceptions, gives each vertex exactly 17 neighbors. Lean verifies injectivity, regularity, the edge count and the unique occurrence of every length on the graph's unordered edges. [Degree-17 Lean proof](Degree17.lean) · [Labels, edges and rank exceptions](data/degree-17.json) · [Source ruler, line 332691](https://mathpuzzle.com/bigsparse.zip)
+
+The identity $17v=2m$ and simplicity leave four smaller candidates. Their vertex counts are 18, 20, 22 and 24, with edge counts 153, 170, 187 and 204. The corresponding published minimum ruler sizes are 21, 23, 24 and 25 marks. Each candidate has too few vertices. The Lean minimum theorem states the four ruler exclusions as hypotheses. Two additional kernels, Nanoda and Lean4Lean, independently verified the full proof export of the construction. [Theorem and proof](paper/main.pdf) · [Published ruler enumeration](https://doi.org/10.1109/OJAP.2020.3043541) · [Verification receipt](certificates/221/verification.json)
+
+### All label sets attaining the degree-15 minimum
 
 Up to reflection, **exactly 1,682 vertex-label sets** can produce a 15-regular graceful graph with 180 edges. The larger version of Pegg’s data supplies 12,259 candidate sets. Taking their reflections gives 24,518 distinct oriented sets, equal to the published exhaustive count of 24-mark complete rulers of this length. We give a degree-15 edge selection for each of the 1,682 feasible sets and an obstruction for each of the 10,577 others. [Catalogue, certificates and verification instructions](certificates/180/README.md) · [Published ruler counts](https://oeis.org/A103300/b103300.txt)
 
@@ -46,9 +52,9 @@ In any regular graceful graph, let $c$ be the number of other vertices to which 
 
 `Graceful15.exists_graceful_regular_graph` constructs a mathlib `SimpleGraph (Fin 24)`. Its conclusions include the exact edge count, degree at every vertex, label injectivity and exactly one unordered edge per positive difference through 180. An edge is represented by its endpoints in increasing vertex order. [Lean construction](Result.lean)
 
-`Graceful15.minimum_of_ruler_exclusions` proves the minimum from four explicit sparse-ruler exclusions. Two of these have standalone Lean proofs using inequalities for integer vectors. The strongest combined declaration, `Graceful15.minimum_of_two_graph_exclusions`, takes just the 150-edge and 165-edge graph exclusions as hypotheses. The written proof obtains those bounds from the published table. The separate C++ search checks them independently. [Reduction to sparse rulers](Minimum.lean) · [Unconditional proofs for 120 and 135](Calibrations.lean) · [Combined Lean theorem](Bounds.lean)
+Lean excludes 120 and 135 edges by integer inequalities. The remaining published exclusions concern 20 marks at length 150 and 22 marks at length 165. All four smaller orders were also checked by the separate native exhaustive search. The positive graph constructions use the ordinary unordered edges of a finite simple graph. [Integer bounds](Calibrations.lean) · [Minimum theorem](Bounds.lean) · [Unordered edges](FormalSearch/GraphLabeling.lean)
 
-Use the pinned Lean 4.36.0 toolchain from the repository root. Both Python checks use the standard library. Claude wrote the second checker independently from the integer certificate. The repository copy adds an explicit label-range check and a nonzero exit status on failure.
+Use the pinned Lean 4.36.0 toolchain from the repository root. The Python verifiers use the standard library. Claude independently wrote the second degree-15 checker and the degree-17 checker from the rank instructions. The repository versions explicitly check the label range and exit with an error if a check fails.
 
 ```sh
 lake exe cache get
@@ -59,8 +65,10 @@ lake env leanchecker -v Calibrations
 lake env leanchecker -v Bounds
 lake env leanchecker -v StructuralBounds
 lake env leanchecker -v Shenzhen
+lake env leanchecker -v Degree17
 python scripts/verify.py
 python scripts/claude_check.py
+python scripts/verify_degree17.py
 ```
 
 Pegg’s public prediction, the published ruler and the chosen edge representatives have distinct roles in the argument. The literature note records the scope of the search for an earlier construction. [Sources and search record](PRIOR-WORK.md)

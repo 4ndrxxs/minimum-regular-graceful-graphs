@@ -1,0 +1,47 @@
+{
+  "theorem": "Graceful17.witness",
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "sourceSha256": "20e9f583a4cc73a9732e5fa44737585c856fcacf64009fab10faa7c54c220cc1",
+  "jsonSha256": "dedf73dff6365640fd65462586806c6f789eac7b28ff0d92c79b9d4e7df75254",
+  "standardAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "compiledUTC": "2026-11-28T20:34:32.857397+00:00",
+  "declarationExport": {
+    "sha256": "19af6becf425d37b9b4fbfe74fc74317d529df9e25dddc9e2618d7728594b021",
+    "bytes": 15315186
+  },
+  "nanoda": {
+    "seconds": 41.75,
+    "output": "",
+    "exitCode": 0,
+    "completedUTC": "2026-11-28T20:35:22.318591+00:00"
+  },
+  "lean4lean": {
+    "seconds": 38.09,
+    "output": "[anonymous]:thmDecl Graceful17.regular: lean4lean took 16891\n[anonymous]:thmDecl _private.Degree17.0.Graceful17.valid_entries: lean4lean took 13391\nchecked 4059 declarations",
+    "exitCode": 0,
+    "completedUTC": "2026-11-28T20:35:58.935094+00:00"
+  },
+  "integerVerification": {
+    "releaseScriptSha256": "40f77eeb9fd303e2789fd647c02270e9fd7380fca395af872412cc3b2bfbf8b9",
+    "claudeScriptSha256": "3716e2ed5bc6dfa73a6c7fa25e786739335b692d74852d8348226e3e824390f7",
+    "validInputExit": 0,
+    "invalidInputExit": 1,
+    "accepted": [
+      "original",
+      "permuted and reoriented edges"
+    ],
+    "rejected": [
+      "missing edge",
+      "duplicate edge",
+      "loop",
+      "negative vertex label",
+      "replaced edge",
+      "Boolean endpoint"
+    ]
+  }
+}

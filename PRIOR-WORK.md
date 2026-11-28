@@ -1,8 +1,16 @@
-# Prior work on the smallest 15-regular graceful graph
+# Prior work on the smallest regular graceful graphs of degrees 15 and 17
 
 Checked on 29 November 2026. Ed Pegg Jr. predicted 180 edges on 24 vertices in 2019. The exhaustive sparse-ruler results already exclude 165 and every smaller admissible edge count. The present construction supplies a certificate for the predicted 180. I found no earlier published certificate for this particular case in the sources examined. The source limits below leave priority uncertain. [Pegg’s question](https://math.stackexchange.com/questions/3246000/graceful-graphs-with-valence-k) · [Pegg’s accepted answer](https://math.stackexchange.com/a/3293921) · [Ruler enumeration](https://doi.org/10.1109/OJAP.2020.3043541)
 
-## What was established before this construction
+## The degree-17 prediction
+
+Pegg's 2019 question explicitly predicts 221 edges on 26 vertices of degree 17. The updated question marks degree 13 as verified. Pegg's answer calls the higher odd-degree entries potential, and the 19 October 2026 OEIS revision still lists 221 as a conjectured value. Its later note proves the neighboring degree-16 value of 200. Pegg's 2024 question and Knuth's September 2026 correction focus on even degrees. [Original prediction](https://math.stackexchange.com/q/3246000) · [Pegg's answer](https://math.stackexchange.com/a/3293921) · [Dated OEIS record](https://github.com/oeis/oeisdata/blob/f72d165f5ec0c8ad0efbe3c8a3cdb2543ef6272b/seq/A308/A308722.seq#L6-L12) · [Knuth's correction](https://www-cs-faculty.stanford.edu/~knuth/err4f7.textxt)
+
+The 26 marks of our certificate occur on line 332691 of Pegg's `bigsparse.txt`. They give the possible endpoints at each difference. The 221 selected pairs, or equivalently the 17 exceptions to the first-rank rule, exhibit the required regular graph on this known ruler. Schwartau and coauthors' counts at lengths 153, 170, 187 and 204 exclude smaller candidates. [Pegg's archive](https://mathpuzzle.com/bigsparse.zip) · [Selected edges](data/degree-17.json) · [Published mark counts](https://doi.org/10.1109/OJAP.2020.3043541)
+
+On 29 November 2026 I checked the original question and answers, the dated OEIS revision, web search results for degree 17 with 26 vertices and 221 edges, and public GitHub searches for earlier proofs. Targeted GitHub searches for the degree, edge count and graceful-graph terminology did not identify an earlier certificate. The limits for Knuth's printed answer and Tang and Ren's Hunan article described below also apply to this priority assessment. The paper makes no claim of historical priority.
+
+## Prior work on degree 15
 
 **Pegg, 2019.** The updated question explicitly marks the 130-edge, 13-regular example as verified. It lists the 15-regular entry among the predictions. In his accepted answer of 15 July, Pegg exhibited graphs of valence 11 and 13, called the entries in the odd-valence table *potential*, and specified that he had verified the first five entries. His final numerical forecast for degrees 4 through 37 puts 24 vertices and 180 edges at degree 15. The other answer, by `pre-kidney` on 16 July, discusses asymptotic lower and upper bounds. Neither answer provides edges or a proof of existence for the 15-regular case. Pegg’s 2020 Wolfram notebook also illustrates how to select edges from rulers, including regular examples at 27 and 35 edges. [Question](https://math.stackexchange.com/questions/3246000/graceful-graphs-with-valence-k) · [Pegg’s answer](https://math.stackexchange.com/a/3293921) · [Second answer](https://math.stackexchange.com/a/3294380) · [Pegg’s extended notebook](https://content.wolfram.com/sites/39/2020/02/HittingAllTheMarksExploringNewBounds.nb)
 

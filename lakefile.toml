@@ -9,11 +9,11 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "GracefulGraphs"
-roots = ["Result", "Minimum", "Calibrations", "Bounds", "Shenzhen", "StructuralBounds"]
-globs = ["Result", "Minimum", "Calibrations", "Bounds", "Shenzhen", "StructuralBounds"]
+roots = ["Result", "Minimum", "Calibrations", "Bounds", "Shenzhen", "StructuralBounds", "Degree17"]
+globs = ["Result", "Minimum", "Calibrations", "Bounds", "Shenzhen", "StructuralBounds", "Degree17"]
 
 [[lean_lib]]
 name = "GracefulSearch"
 srcDir = "FormalSearch"
-roots = ["Model", "SymmetricPairs", "SymmetricPairsParity"]
-globs = ["Model", "SymmetricPairs", "SymmetricPairsParity"]
+roots = ["Model", "SymmetricPairs", "SymmetricPairsParity", "GraphLabeling"]
+globs = ["Model", "SymmetricPairs", "SymmetricPairsParity", "GraphLabeling"]

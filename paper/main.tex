@@ -3,10 +3,10 @@
 \usepackage{amssymb,booktabs}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
-\hypersetup{pdftitle={The minimum size of a 15-regular graceful graph},
+\hypersetup{pdftitle={The minimum sizes of regular graceful graphs of degrees 15 and 17},
   pdfauthor={4ndrxxs},pdfsubject={Graceful graph labeling}}
 \newtheorem{theorem}{Theorem}
-\title[The minimum size of a 15-regular graceful graph]{The minimum size of a 15-regular graceful graph}
+\title[Regular graceful graphs of degrees 15 and 17]{The minimum sizes of regular graceful graphs of degrees 15 and 17}
 \author{\textnormal{\lowercase{4ndrxxs}}}
 \date{}
 \keywords{Graceful labeling, regular graph, sparse ruler}
@@ -14,11 +14,12 @@
 
 \begin{document}
 \begin{abstract}
-We determine the least number of edges in a nonempty simple 15-regular
-graceful graph. An explicit labeling on 24 vertices attains 180 edges.
-The certificate specifies one edge for each difference by a default rule
-and 23 exceptions. Published minimum mark counts for complete sparse
-rulers exclude the four smaller possible orders. Among the 12,259
+We determine the least number of edges in a nonempty finite simple
+regular graceful graph of degree 15 or 17. The minima are 180 and
+221 edges, attained on 24 and 26 vertices, respectively. For each
+construction a rank rule specifies one edge of every positive difference.
+Published minimum mark counts for complete sparse rulers exclude
+all smaller admissible orders. Among the 12,259
 minimum rulers of length 180 up to reflection, exactly 1,682 admit
 a 15-regular choice of edges. We exhibit as many pairwise
 nonisomorphic graphs and give an equal-sum obstruction for general
@@ -33,7 +34,8 @@ A \emph{graceful labeling} of a graph with \(m\) edges is an injection
 \(\lvert f(u)-f(v)\rvert\), over its edges \(\{u,v\}\), take every
 value \(1,\ldots,m\). Pegg asked for the minimum size of a regular
 graceful graph of given degree and predicted 180 edges for degree
-15~\cite{pegg-question}.
+15 and 221 edges for degree 17~\cite{pegg-question}.
+Theorem~\ref{thm:seventeen} proves his second prediction.
 
 \begin{theorem}\label{thm:minimum}
 The minimum number of edges in a nonempty finite simple 15-regular
@@ -149,8 +151,79 @@ In each column \(n<M(m)\), which eliminates every smaller edge count.
 
 The accompanying \href{https://github.com/4ndrxxs/minimum-regular-graceful-graphs}
 {Lean~4 development} checks the construction in mathlib's
-\texttt{SimpleGraph} and independently excludes the first two smaller
-orders by inequalities. It also includes the proofs in the next section.
+\texttt{SimpleGraph}. Integer inequalities exclude 120 and 135 edges
+in Lean. An independent native exhaustive search excludes both 150 and
+165 edges. The published mark counts give the four exclusions used
+in the proof above.
+
+\newpage
+\section{The minimum at degree 17}
+
+\begin{theorem}\label{thm:seventeen}
+The minimum number of edges in a nonempty finite simple 17-regular
+graceful graph is 221. It is attained on 26 vertices.
+\end{theorem}
+
+\begin{proof}
+Pegg predicted this value in the same question~\cite{pegg-question}.
+Use the following 26 marks from line 332691 of \texttt{bigsparse.txt}
+in the \href{https://mathpuzzle.com/bigsparse.zip}{extended archive}
+accompanying his ruler data~\cite{pegg-data}.
+\[
+\begin{aligned}
+T=\{&0,1,2,3,7,8,9,15,23,31,48,65,82,\\
+    &99,116,133,150,167,184,193,202,205,211,216,220,221\}.
+\end{aligned}
+\]
+For each \(1\le d\le221\), list the lower endpoints
+\(\{a\in T:a+d\in T\}\) in increasing order. Select the first one
+except at the distances below, where the left column gives the rank.
+\[
+\begin{array}{@{}cl@{}}
+\toprule
+r & d\\
+\midrule
+2 &28,\ 201,\ 211,\ 214\\
+3 &2,\ 5,\ 6,\ 15,\ 23,\ 190,\ 193,\ 202,\ 213\\
+4 &7\\
+5 &1,\ 85\\
+6 &68\\
+\bottomrule
+\end{array}
+\]
+The incidence calculation from Section~2, with \(T\) in place of \(S\),
+gives the following lower and upper counts.
+\[
+\setlength{\arraycolsep}{3.2pt}
+\begin{array}{@{}l*{13}{r}@{}}
+\toprule
+v&0&1&2&3&7&8&9&15&23&31&48&65&82\\
+L(v)&17&17&17&16&16&16&13&13&13&13&7&7&7\\
+U(v)&0&0&0&1&1&1&4&4&4&4&10&10&10\\
+\midrule
+v&99&116&133&150&167&184&193&202&205&211&216&220&221\\
+L(v)&8&8&7&7&7&5&2&1&2&2&0&0&0\\
+U(v)&9&9&10&10&10&12&15&16&15&15&17&17&17\\
+\bottomrule
+\end{array}
+\]
+All ranks exist, each difference occurs exactly once, and every column
+has \(L(v)+U(v)=17\). This proves existence.
+
+For a smaller example, the degree condition gives \(v\ge18\) and
+\(17v=2m\), with \(m<221\). The exhaustive mark counts~\cite{rulers}
+at the four possible edge counts are
+\[
+\begin{array}{@{}lrrrr@{}}
+\toprule
+v&18&20&22&24\\
+m&153&170&187&204\\
+M(m)&21&23&24&25\\
+\bottomrule
+\end{array}
+\]
+Each proposed graph would require at least \(M(m)>v\) distinct marks.
+\end{proof}
 
 \newpage
 \section{An obstruction from equal sums}
