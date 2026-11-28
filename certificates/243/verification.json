@@ -1,0 +1,7 @@
+{
+  "completedUTC": "2026-11-28T21:16:52.146970+00:00",
+  "sourceSha256": "f38ff673909455d73c0957eea27795c7ddf477629376a0d6aa38d4e6a1d48515",
+  "objectSha256": "c43bacca69b52fe0dc65ab2c0f8345634a8fbde6e6ab7eec82b020bd9cc0e5fb",
+  "kernel": "replaying Fixed243",
+  "axioms": "'Graceful18.Fixed243.degree_at_seven' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Graceful18.Fixed243.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

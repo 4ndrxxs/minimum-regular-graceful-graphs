@@ -75,3 +75,7 @@ python scripts/verify_degree17.py
 ```
 
 Pegg’s public prediction, the published ruler and the chosen edge representatives have distinct roles in the argument. The literature note records the scope of the search for an earlier construction. [Sources and search record](PRIOR-WORK.md)
+
+### The open 243-edge case
+
+Knuth asks whether an 18-regular graceful graph on 27 vertices can have 243 edges. For the 27 labels listed at length 243 in Pegg's extended archive, a direct count forces 22 distinct edges at the vertex labeled 7. This rules out that particular set of labels. The existence question over all label sets remains open here. [Proof and 22 forced distances](certificates/243/README.md) · [Knuth's correction to answer 93](https://www-cs-faculty.stanford.edu/~knuth/err4f7.textxt)
