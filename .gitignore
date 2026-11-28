@@ -4,3 +4,8 @@ __pycache__/
 FormalSearch/rounds/
 FormalSearch/Gallery/
 FormalSearch/ExtremalGallery.lean
+FormalSearch/Negative/
+FormalSearch/Classified/
+FormalSearch/NegativeComplete.lean
+FormalSearch/NegativeDirect.lean
+FormalSearch/LabelClassification.lean

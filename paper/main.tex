@@ -221,9 +221,11 @@ archive~\cite{pegg-data} give 12,259 sets. Checking their 276 unordered
 pairs verifies that each set is complete. Sorting the resulting mark
 tuples and their reflections gives 24,518 \emph{distinct} oriented
 sets. These form a subset of the published family with the same finite
-cardinality, hence they exhaust it. In fact, reflection of a symmetric
-24-mark set has at most 12 fixed unordered pairs. Its 276 pairs would
-then realize at most \((276+12)/2=144\) distances.
+cardinality, hence they exhaust it. A symmetric 24-mark set would have
+at most 12 marks at or below 90. These form a set \(L\) whose reflection
+overlaps it only at 90. Every positive distance has the form \(q-p\)
+for \(p<q\) in \(L\), or \(180-p-q\) for \(p\ge q\) in \(L\).
+This gives at most \(|L|^2\le144\) distances.
 
 Fix one set. Initially \(P_d\) contains every pair of its marks at
 distance \(d\). Gracefulness requires exactly one edge from each
@@ -249,7 +251,9 @@ For each selected graph \(G\), form the sorted list of the numbers of
 triangles containing its individual vertices. An isomorphism preserves
 this list. All 1,682 lists differ. The accompanying
 \href{https://github.com/4ndrxxs/minimum-regular-graceful-graphs/tree/main/certificates/180}
-{certificates and verifier} reproduce both counts.
+{certificates and verifier} reproduce both counts. Lean proves the
+existence of 3,364 supporting oriented label sets and 21,154 excluded
+ones. Its exact count assumes only the published upper bound of 24,518.
 \end{proof}
 
 The first count concerns label sets. A fixed label set may support

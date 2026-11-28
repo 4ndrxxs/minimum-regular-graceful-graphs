@@ -36,4 +36,15 @@ python certificates/180/verify.py --generate-lean FormalSearch
 python scripts/replay_search.py --target ExtremalGallery --workers 3
 ```
 
-The exhaustive count of oriented rulers comes from the cited literature. Individual negative certificates are checked by the integer verifier. The general validity of their rules and the positive graph theorem have separate Lean proofs.
+To check which label sets admit a graph, generate the individual obstructions and their supporting arithmetic. The Lean kernel checks each decision against all simple graphs on the 24 labels. One additional rule shortens the proof trees. When the maximum total endpoint weight equals the weight required by regularity, each chosen edge must attain its own distance's maximum. The rule retains every tied pair. [Formal obstruction proofs](../../FormalSearch/FixedRulerProof.lean)
+
+```sh
+python certificates/180/verify.py --generate-classification FormalSearch
+python scripts/replay_search.py --target CatalogueCounts --workers 4
+```
+
+The theorem `verified_lower_bounds` proves directly that at least 3,364 oriented label sets support a graph and at least 21,154 complete oriented label sets exclude every such graph. It also proves that there are at least 24,518 complete oriented sets in total. For exact equality, `classification_from_published_upper` takes the published upper bound of 24,518 as its only numerical hypothesis. The conclusion includes exactly 1,682 supporting label sets up to reflection. [Count statements](../../FormalSearch/CatalogueCounts.lean)
+
+Each supporting set has a unique representative under reflection. A symmetric set of 24 marks in this interval can measure at most 144 positive distances, whereas a complete ruler must measure 180. This part holds independently of the published count. [Geometric bound](../../FormalSearch/ReflectionGeometry.lean) · [Unique representative](../../FormalSearch/ReflectionClasses.lean)
+
+The graph-family proof also passed two independent implementations of the Lean kernel, Nanoda and Lean4Lean. Both checked the same 40,042,997-byte declaration export. Lean4Lean checked 29,706 declarations. The label-set classification used 2,251 generated Lean source files. [Verification record](verification.json)

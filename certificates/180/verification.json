@@ -1,0 +1,57 @@
+{
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "graphFamily": {
+    "declaration": "Graceful15.Family.distinct_extremal_graphs",
+    "constructions": 1682,
+    "leanExportSHA256": "1c929cb407281f63cf177cc38ba6e397272d66cd90993258c591792e69c278ce",
+    "leanExportBytes": 40042997,
+    "permittedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "externalRechecks": [
+      {
+        "checker": "Nanoda",
+        "exitCode": 0,
+        "utc": "2026-11-28T19:36:31.938325+00:00"
+      },
+      {
+        "checker": "Lean4Lean",
+        "exitCode": 0,
+        "declarations": 29706,
+        "utc": "2026-11-28T19:48:16.646170+00:00"
+      }
+    ],
+    "reproducedPublicRevision": "36f89ac7ecf25867f6f8419a018fb54396998f8e"
+  },
+  "labelSets": {
+    "generatedLeanSources": 2251,
+    "sourceTreeSHA256": "4143975e03ea6e7972a80717d3d0e9fff1a57e10b92379da1ece2240cf19e69b",
+    "checkedRootModules": [
+      "NegativeComplete",
+      "LabelClassification",
+      "CatalogueCounts"
+    ],
+    "declarations": [
+      "Graceful15.LabelSets.Enumeration.verified_lower_bounds",
+      "Graceful15.LabelSets.Enumeration.classification_from_published_upper",
+      "Graceful15.LabelSets.Enumeration.one_per_reflection_class"
+    ],
+    "externalNumericalHypothesisOfExactCount": "At most 24518 oriented 24-mark complete rulers of length 180.",
+    "permittedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "utc": "2026-11-28T19:55:39.387486+00:00"
+  },
+  "reflection": {
+    "theorem": "Graceful15.LabelSets.unique_representative",
+    "exportSha256": "198c11fe53ebc3885937698b259d928fa09e7f15d88d41052f572f261d0a5717",
+    "checker": "nanoda_bin",
+    "exitCode": 0,
+    "completedUTC": "2026-11-28T19:48:04.240979+00:00"
+  }
+}

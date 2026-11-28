@@ -1,0 +1,106 @@
+{
+  "aggregate": {
+    "kernelReplay": true,
+    "module": "C22Fast20",
+    "oleanSHA256": "d1c4cfc79a4ed91d66f56d9257901b5f5d11c158cc95345237eb89f6b1e09292",
+    "sha256": "16bc46a1d49a49738c7fb4a2c183fc77e424387c14fc6908568e665e45c3f638",
+    "theoremAudit": {
+      "Graceful15.FormalSearch.BitTree.Census22.C22Fast20.counted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Graceful15.FormalSearch.BitTree.Census22.C22Fast20.excludes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Graceful15.FormalSearch.BitTree.Census22.C22Fast20.remaining": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Graceful15.FormalSearch.BitTree.Census22.C22Fast20.remaining_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "utc": "2026-11-28T19:38:54.380372+00:00"
+  },
+  "degree": 15,
+  "directGraphExclusionCount": {
+    "kernelReplay": true,
+    "module": "Census22StatementC22Fast20",
+    "oleanSHA256": "6230013f671fc2e89c612df39f76fbfdd2f23e525becef6d620d6695a89c7691",
+    "sha256": "14c17dbbab76d411a1cc46f43850a7a80d9a904e6bfa41aaf48c07b41739f6ce",
+    "sourceTreeSHA256": "08bf5b66bd189652694e0b88ef24e1d8fc0f8e37aa65764052509190c60b3953",
+    "theoremAudit": {
+      "Graceful15.FormalSearch.BitTree.Census22.Release.C22Fast20.exactGraphExclusions": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "edges": 165,
+  "graph": {
+    "kernelReplay": true,
+    "module": "Census22ReleaseC22Fast20",
+    "oleanSHA256": "81a6a9c38260ea0c0735d0ad1d2e1aec45966451b6731fac2f8b073db49a97e7",
+    "sha256": "24adb390b5cf388fbaff1649bf7b8e7f60ef914b4e252996191ab771b2922cb0",
+    "theoremAudit": {
+      "Graceful15.FormalSearch.BitTree.Census22.Release.C22Fast20.covered": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Graceful15.FormalSearch.BitTree.Census22.Release.C22Fast20.graph": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Graceful15.FormalSearch.BitTree.Census22.Release.C22Fast20.realization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Graceful15.FormalSearch.BitTree.Census22.Release.C22Fast20.remaining": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "nativeReference": {
+    "largestRemaining": [
+      [
+        "120202",
+        20403247
+      ],
+      [
+        "112002",
+        17655726
+      ],
+      [
+        "111120",
+        16090856
+      ]
+    ],
+    "remainingNodes": 571209697,
+    "remainingReflectionClasses": 568
+  },
+  "oriented": 2965,
+  "remaining": 1131,
+  "reproducibleSources": {
+    "aggregateClosure": "0b48895e9338fae4cea994d2cdaaad079f12372a908afa8972597212d3d2c943",
+    "aggregateModules": 3619,
+    "completeReleaseClosure": "9045554a4ca45a1766e1c6d70902329e5a0ad4932b8445e66e27cfb93a759649"
+  },
+  "sixPairs": 6,
+  "stage": "C22Fast20",
+  "total": 4096,
+  "vertices": 22
+}

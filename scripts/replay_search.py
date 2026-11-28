@@ -19,6 +19,11 @@ IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+([\w.]+)\s*$", re.MULTILINE)
 PROOF_HOLE = re.compile(r"\b(?:sorryAx|sorry|admit|native_decide|Lean\.ofReduceBool)\b")
 PERMITTED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 TARGETS = {
+    "CatalogueCounts": ("Graceful15.LabelSets.Enumeration.verified_lower_bounds",
+                        "Graceful15.LabelSets.Enumeration.classification_from_published_upper",
+                        "Graceful15.LabelSets.Enumeration.one_per_reflection_class"),
+    "LabelClassification": ("Graceful15.LabelSets.Enumeration.exact_label_set_classification",),
+    "NegativeComplete": ("Graceful15.FixedRuler.Generated.result_NegativeComplete",),
     "ExtremalGallery": ("Graceful15.Family.distinct_extremal_graphs",),
     "RulerCatalogue": tuple(f"Graceful15.FormalSearch.Catalogue.{name}" for name in
                             ("weight_excludes", "parity_excludes", "split_excludes")),

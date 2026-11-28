@@ -21,6 +21,8 @@ Up to reflection, **exactly 1,682 vertex-label sets** can produce a 15-regular g
 
 There are **at least 1,682 graphs up to isomorphism**. For each of our constructions count the triangles through each vertex and sort the 24 counts. All 1,682 lists differ, and relabeling the vertices preserves the list. One feasible label set may support multiple graphs. [Lean proof of the invariant](FormalSearch/ExtremalFamily.lean)
 
+Lean verifies 3,364 feasible oriented label sets and 21,154 infeasible ones directly. Their sum gives the lower bound 24,518. Combining it with the published upper bound proves the classification is exhaustive. The theorem that each feasible set has a unique representative up to reflection follows from geometry alone. [Formal classification and hypotheses](FormalSearch/CatalogueCounts.lean) · [Reproduction](certificates/180/README.md)
+
 ### Why 180 is the minimum
 
 If a nonempty simple graph has degree 15 everywhere, its vertex count must be at least 16. Counting the two endpoints of each edge gives $15v=2m$, so the vertex count is even. The only possible smaller orders are 16, 18, 20 and 22. In a graceful labeling the vertex labels would form a complete ruler of length $m$. Published exhaustive sparse-ruler results give the following minimum mark counts. [Schwartau, Schröder, Wolf and Schoebel](https://doi.org/10.1109/OJAP.2020.3043541) · [Archived data](https://doi.org/10.21227/cd4b-nb07) · [Numerical table](https://oeis.org/A046693/b046693.txt)
@@ -33,6 +35,8 @@ If a nonempty simple graph has degree 15 everywhere, its vertex count must be at
 | 22 | 165 | 23 |
 
 Each row requires more distinct labels than the graph has vertices. This excludes every smaller size. We also checked the four cases independently with a degree-constrained exhaustive search. For 22 vertices and 165 edges it covered all 4,096 initial assignments used to split the search. The code, pruning argument and per-assignment counts are available to repeat the computation. [Independent computation](computations/README.md)
+
+The separate Lean search for 22 vertices publishes its exact count of excluded endpoint patterns and a theorem describing where any hypothetical labeling would have to occur. [Current 165-edge certificate and reproduction instructions](certificates/165/README.md)
 
 ### A restriction on the vertex labels
 

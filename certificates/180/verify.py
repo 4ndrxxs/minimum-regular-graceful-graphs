@@ -58,7 +58,7 @@ def extract_rulers(archive):
     return rulers
 
 
-def verify(archive, proofs_path, generate_at):
+def verify(archive, proofs_path, generate_at, classification_at=None):
     check_digest(archive, ARCHIVE_SHA256)
     check_digest(proofs_path, PROOF_SHA256)
     rulers = extract_rulers(archive)
@@ -91,6 +91,9 @@ def verify(archive, proofs_path, generate_at):
     if generate_at is not None:
         from generate_family import generate
         generate(graphs, generate_at, batch_size=16)
+    if classification_at is not None:
+        from emit_classification import generate as emit
+        emit(rulers, proofs, classification_at)
 
 
 def main():
@@ -98,17 +101,19 @@ def main():
     parser.add_argument("--archive", type=Path, help="Local copy of Pegg's bigsparse.zip")
     parser.add_argument("--generate-lean", type=Path, metavar="DIRECTORY",
                         help="Write the Lean graph witnesses to this source directory")
+    parser.add_argument("--generate-classification", type=Path, metavar="DIRECTORY",
+                        help="Write Lean proofs for all positive and negative label sets")
     args = parser.parse_args()
     certificates = HERE / "catalogue.jsonl.gz"
     if args.archive:
-        verify(args.archive, certificates, args.generate_lean)
+        verify(args.archive, certificates, args.generate_lean, args.generate_classification)
         return
     with tempfile.TemporaryDirectory() as work:
         archive = Path(work) / "bigsparse.zip"
         request = urllib.request.Request(SOURCE, headers={"User-Agent": "graceful-graph-certificate/1.0"})
         with urllib.request.urlopen(request, timeout=60) as source, archive.open("wb") as out:
             shutil.copyfileobj(source, out)
-        verify(archive, certificates, args.generate_lean)
+        verify(archive, certificates, args.generate_lean, args.generate_classification)
 
 
 if __name__ == "__main__":
