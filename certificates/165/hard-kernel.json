@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-28T21:31:26.528723+00:00",
+  "prefix": "120202",
+  "code": 2185,
+  "declaration": "Graceful15.FormalSearch.BitTree.Hard22.excludes120202",
+  "reflectedPrefix": "210101",
+  "reflectedCode": 1094,
+  "reflectedDeclaration": "Graceful15.FormalSearch.BitTree.Hard22.excludes210101",
+  "sourceSHA256": "3c3b1c78b0e799cfe69c52ba8279e80c9f6bdb21189f4c20eae195d7b663e274",
+  "objectSHA256": "9a6e08ce305ad90a22347b1ad0d3ab6d2debd48c9b3fa91ff72f47fe4b75a49a",
+  "replayCommand": "leanchecker -v HardFinal",
+  "replayLogSHA256": "33cf90fd1403f48496d4a1caacbc4446c3ff4500ca02083e8f2949da5b1f1eaf",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "nativeNodes": 20403247,
+  "primitiveModules": 19569,
+  "unconditionalCompositionModules": 513,
+  "sourceArchive": "hard120202-lean-source.zip",
+  "sourceArchiveSHA256": "6d1332c35c6a11a802d015d965617aea3b12207b41621639cbc3903434341e43",
+  "sourceArchiveBytes": 198314046,
+  "archiveLeanSourceFiles": 20149,
+  "strictEvidenceSHA256": "52dbf7fa7b9973f9b95f3a33eccf9e602923a7a8fa279efd3299157102e4394e",
+  "importGraphSHA256": "81ba5d33a0c6304c3bdff15deaea40864e147ac4f09eac23af4c13b7d88f66d2"
+}

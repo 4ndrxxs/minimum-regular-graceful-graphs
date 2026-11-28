@@ -1,0 +1,21 @@
+{
+  "utc": "2026-11-28T21:37:33.355182+00:00",
+  "recipe": "hard120202-compact-recipe.zip",
+  "recipeBytes": 285913,
+  "recipeSHA256": "18df047eb23a59a4302ef5cbd8d7c50c855d3cb47fdc245dc45e3817ed7c24ce",
+  "fullSourceZIP": "hard120202-lean-source.zip",
+  "fullSourceZIPBytes": 198314046,
+  "fullSourceZIPSHA256": "6d1332c35c6a11a802d015d965617aea3b12207b41621639cbc3903434341e43",
+  "reconstructedPrimitiveModules": 19569,
+  "reconstructedCompositionModules": 513,
+  "staticLeanFiles": 67,
+  "allIndividuallyMatchedLeanSources": 20149,
+  "orderedGeneratedSHA256": "b033bb6a93387c68f2861e7e25bd40ef0c56a99a4fcdf1ba1f11cd357e48aea0",
+  "nativePostorderTraceSHA256": "b0249ce40e00c7dbe8cf98c67a4b1aac12f9f8f61a825cdc6fe7a52eaf3a05fe",
+  "freshStageSeconds": {
+    "nativeTraceAndHash": 57.982,
+    "partition": 101.323,
+    "retargetAndAssemble": 29.067,
+    "generatedSourceVerification": 2.808
+  }
+}

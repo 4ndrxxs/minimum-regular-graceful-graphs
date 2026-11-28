@@ -1,0 +1,44 @@
+{
+  "revision": "a2ad09aeccd0afa080e549267a7bf7ac2145ec7d",
+  "completedUTC": "2026-11-28T21:36:31.680154+00:00",
+  "pins": {
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703"
+  },
+  "steps": [
+    {
+      "command": [
+        "python3",
+        "-O",
+        "certificates/180/verify.py",
+        "--archive",
+        "$PEGG_ARCHIVE",
+        "--generate-classification",
+        "FormalSearch"
+      ],
+      "seconds": 40.0,
+      "output": "Oriented minimum rulers: 24,518\nDistinct rulers up to reversal: 12,259\nAdmit a 15-regular choice: 1,682\nAdmit no such choice: 10,577\nNegative root proofs: 5,577 integer, 4,934 parity, 66 split\nDistinct vertex-triangle multisets: 1,682\nNegative declarations: 10577 simple modules: 477 total source modules: 1360\nFormalized target, oriented and up to reflection: 3364 1682 excluded orientations: 21154 source modules: 891\nWrote or confirmed 2,251 Lean source files.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/replay_search.py",
+        "--target",
+        "CatalogueCounts",
+        "--workers",
+        "6"
+      ],
+      "seconds": 6201.3,
+      "output": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n100/2262 modules checked in 159s (Negative.S0207)\n200/2262 modules checked in 401s (Negative.S0160)\n300/2262 modules checked in 738s (Negative.S0359)\n400/2262 modules checked in 1014s (Negative.S0097)\n500/2262 modules checked in 1291s (Negative.H271778.Base)\n600/2262 modules checked in 1717s (Classified.Y0030)\n700/2262 modules checked in 2086s (Classified.N0501)\n800/2262 modules checked in 2402s (Classified.N0503)\n900/2262 modules checked in 2668s (Classified.N0421)\n1000/2262 modules checked in 2955s (Classified.N0411)\n1100/2262 modules checked in 3182s (Negative.H268189.P0000)\n1200/2262 modules checked in 3468s (Classified.N0061)\n1300/2262 modules checked in 3696s (Classified.SortNS0065)\n1400/2262 modules checked in 3930s (Negative.H265206.Root)\n1500/2262 modules checked in 4108s (Negative.H264884.P0171)\n1600/2262 modules checked in 4273s (Classified.SortNS0010)\n1700/2262 modules checked in 4498s (Negative.H268157.P0007)\n1800/2262 modules checked in 4781s (Negative.H263428.P0054)\n1900/2262 modules checked in 5112s (Negative.H263428.P0031)\n2000/2262 modules checked in 5515s (Negative.H271778.P0067)\n2100/2262 modules checked in 5780s (Negative.H264884.P0121)\n2200/2262 modules checked in 5973s (Classified.SortNL0035)\nreplaying CatalogueCounts\n'Graceful15.LabelSets.Enumeration.verified_lower_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Graceful15.LabelSets.Enumeration.classification_from_published_upper' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Graceful15.LabelSets.Enumeration.one_per_reflection_class' depends on axioms: [propext, Classical.choice, Quot.sound]\nVerified CatalogueCounts and compiled its 2262-module local dependency closure.\n"
+    }
+  ],
+  "archiveArgument": "Replace $PEGG_ARCHIVE with the local path to Pegg's original bigsparse.zip.",
+  "archiveSha256": "0cbd890dc54460fba6a2ce1c87bf7af1608a5715d6e2536f41ac6e3d8592f5a6"
+}

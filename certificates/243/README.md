@@ -38,3 +38,5 @@ At degree 18 on 27 vertices the maximum is ten. The displayed ruler contains the
 lake build GracefulSearch
 lake env leanchecker -v ProgressionBound
 ```
+
+A fresh public checkout reproduced both the general progression bound and the fixed-ruler obstruction through Lake. [Public revision and kernel replays](public-checkout.json)

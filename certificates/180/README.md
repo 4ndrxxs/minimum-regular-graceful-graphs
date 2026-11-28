@@ -50,3 +50,5 @@ Each supporting set has a unique representative under reflection. A symmetric se
 The graph-family proof also passed two independent implementations of the Lean kernel, Nanoda and Lean4Lean. Both checked the same 40,042,997-byte declaration export. Lean4Lean checked 29,706 declarations. The label-set classification used 2,251 generated Lean source files. [Verification record](verification.json)
 
 Nanoda also checked the complete 309,556,021-byte export of the label-set classification theorem. Its numerical hypothesis is the published upper bound of 24,518 oriented rulers. [Classification check and export fingerprint](classification-nanoda.json)
+
+A fresh public checkout regenerated all 2,251 classification files, compiled all 2,262 local modules in the final dependency tree, and replayed the lower bounds, the classification under the published upper bound, and uniqueness up to reflection. [Fresh checkout and commands](classification-checkout.json)

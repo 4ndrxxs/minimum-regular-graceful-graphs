@@ -1,33 +1,35 @@
 # The 22-vertex case
 
-If a simple 15-regular graph on 22 vertices has a graceful labeling, its 165 edges use every difference from 1 to 165. In particular both 0 and 165 must occur as labels. For each of the six pairs of positions $(i,165-i)$ with $1 \le i \le 6$, record which positions are occupied. There are four possibilities per pair and $4^6=4,096$ oriented patterns.
+Lean excludes **3,131 of the 4,096 oriented endpoint patterns** of any putative 15-regular graceful simple graph on 22 vertices with 165 edges. The [table](remaining.tsv) lists **all 965** patterns still open in this formal search. For each of the six symmetric pairs of labels $(i,165-i)$, starting at $i=1$, the digit records neither endpoint (0), only the smaller (1), only the larger (2), or both (3). The labels 0 and 165 are compulsory.
 
-Lean excludes **3,083** of these patterns. The theorem `exactGraphExclusions` gives a set with precisely this cardinality and proves that every pattern in it is impossible for any such graph. Its companion theorem `graph` places every hypothetical example among the remaining **1,013** patterns. Those patterns constitute the outstanding part of this Lean search. The published minimum-mark count excludes all 22-mark rulers of this length, and the separate native exhaustive search covers all 4,096 patterns. [Published lower bound](https://doi.org/10.1109/OJAP.2020.3043541) · [Native search](../../computations/README.md)
+The main census excludes 3,129 patterns. The separate proof for pattern 120202 and its reflection 210101 adds two. Lean checks that the masks are disjoint at those entries. Its `exactGraphExclusions` theorem counts the combined exclusions, and `graphRemaining` places every actual graph satisfying the assumptions in the displayed complement. The full names and the three joint kernel replays are in the [joint verification record](joint-verification.json). [Main census checks](verification.json) · [Hardest branch and reflection](hard-kernel.json)
+
+The published sparse-ruler result requires at least 23 labels to realize every length through 165, which excludes a graph on 22 vertices. A separate native exhaustive search also excludes every endpoint pattern. The 965 entries above measure the outstanding work in the self-contained Lean exclusion. [Published minimum-mark enumeration](https://doi.org/10.1109/OJAP.2020.3043541) · [Native search and code](../../computations/README.md)
 
 ## Reproduction
 
-On Linux, start at the repository root with Python 3.10 or later, a GNU C++20 compiler and elan. The archive contains the English proof notes, Lean sources, source generator and pinned Lake project. It regenerates and verifies the proof of each excluded pattern. The build can take considerable CPU time. [Source package](source.tar.gz) · [Theorem names and kernel checks](verification.json)
+Use a fresh directory on 64-bit little-endian Linux with Python 3.11 or later, GNU C++20, GNU Make, unzip and elan. The sources pin Lean 4.36.0 and mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Let `proofs` be the absolute path to this repository’s `certificates/165` directory. The main census, the independent branch and the three joint modules must all be checked. The source generation and proof checks can require considerable time and disk space.
 
 ```sh
-mkdir replay-165
-tar -xzf certificates/165/source.tar.gz -C replay-165
-cd replay-165
-python3 replay.py C22Fast26 --emit-only --regenerate
-python3 replay.py C22Fast26 --jobs 1
+mkdir census joint
+tar -xzf "$proofs/source.tar.gz" -C census
+tar -xzf "$proofs/remaining-proof.tar.gz" -C joint
+unzip -q "$proofs/hard120202-compact-recipe.zip"
+(cd hard120202 && sha256sum --check --quiet SHA256SUMS && python3 regenerate.py)
+(cd joint && sha256sum --check --quiet SHA256SUMS)
+python3 joint/replay.py --census census --hard hard120202 --census-archive "$proofs/source.tar.gz" --audit-only
+python3 census/replay.py C22Fast29 --jobs 4 --work census-work
+python3 hard120202/prepare_replay.py census hard-work
+make -s -f hard-work/replay.mk -j4 primitives
+make -s -f hard-work/replay.mk -j1 checked
+python3 joint/replay.py --census census --hard hard120202 --census-work census-work --hard-work hard-work --project census --work joint-work
 ```
 
-The first command inside the replay directory rebuilds the Lean source tree and checks its fingerprints. The second compiles the proofs, rechecks the final declarations with `leanchecker`, and verifies their axiom reports. The snapshot uses Lean 4.36.0 and mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+The [hard-branch generator](hard120202-compact-recipe.zip) regenerates 19,569 numerical proof files and 513 files combining them. Starting from a new extraction reproduced the original trace of 20,403,247 nodes and the ordered SHA-256 digest of all 20,082 generated sources. [Fresh regeneration record](hard-source-roundtrip.json)
 
-| Artifact | SHA-256 |
+| Input or output | SHA-256 |
 |---|---|
-| Compressed source | `6e9c782950b7e3ac8370cca2f166047a739a7f5f6e098dce8747304e033d70b9` |
-| Source closure of the graph exclusion theorem | `dd303b17ad61067b637167d77e349a54108ae2554d8c00d7cafdff6596f31c67` |
-
-## The remaining patterns
-
-The [explicit table](remaining.tsv) lists all 1,013 patterns in the complement.
-Its six digits record endpoint-pair membership in order from the outermost pair inward.
-Lean's `Graceful15.FormalSearch.BitTree.Census22.Explicit.C22Fast26.graphRemaining` places every hypothetical graph in that table.
-The [small proof supplement](remaining-proof.tar.gz) includes the Lean source, checksums,
-an independent table decoder and Linux reproduction commands. It uses the main source
-package above. The table SHA-256 is `a855d7d281f068beda10e6725082172abad05f0fa54b5889281217a306d76c03`.
+| [Main census source](source.tar.gz) | `400db30f5e1dc3cb7919a5796bc7b422f7ec448fd6fa5a08dd3bfa76a9fe25f8` |
+| Hard-branch generator | `18df047eb23a59a4302ef5cbd8d7c50c855d3cb47fdc245dc45e3817ed7c24ce` |
+| [Joint proof source](remaining-proof.tar.gz) | `80ade462989ae568b1b5d68d5cf2bd1332f03a67782ead9402b8da3d4b198efa` |
+| Remaining table | `ac43a54822eea7b05fd6d52a47587457a2be4f1d22ef89e89c2cb0ce1584e24e` |
