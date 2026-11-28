@@ -1,0 +1,90 @@
+[
+  {
+    "name": "CohortA",
+    "minimum": 1,
+    "maximum": 100,
+    "group": 900,
+    "module_limit": 100000000,
+    "scalar": 0,
+    "files": 15,
+    "source_bytes": 310822,
+    "source_tree_sha256": "158adba11763eac02401cbfd72529470d698b15a9caf8f7f39a1887af45a297b"
+  },
+  {
+    "name": "CohortB",
+    "minimum": 101,
+    "maximum": 500,
+    "group": 900,
+    "module_limit": 100000000,
+    "scalar": 0,
+    "files": 39,
+    "source_bytes": 535187,
+    "source_tree_sha256": "0b1a5bab214e511fbe46409fc79398020caf8289ddb58c197ba65cc714e873fb"
+  },
+  {
+    "name": "CohortC",
+    "minimum": 501,
+    "maximum": 1000,
+    "group": 950,
+    "module_limit": 100000000,
+    "scalar": 0,
+    "files": 141,
+    "source_bytes": 2152110,
+    "source_tree_sha256": "a4b8614731ce92f6a81376002f86c7375d2f5ac14bc6ce398234e62079081a2e"
+  },
+  {
+    "name": "CohortD",
+    "minimum": 1001,
+    "maximum": 2500,
+    "group": 1400,
+    "module_limit": 100000000,
+    "scalar": 2,
+    "files": 110,
+    "source_bytes": 540461,
+    "source_tree_sha256": "84b53f97b663024d3deaa05652973012a76043daa2f391d6fd0d77072aa6e6d2"
+  },
+  {
+    "name": "CohortE",
+    "minimum": 2501,
+    "maximum": 10000,
+    "group": 1500,
+    "module_limit": 1600,
+    "scalar": 2,
+    "files": 496,
+    "source_bytes": 7845774,
+    "source_tree_sha256": "23e993e4d6e650d72405ca5d7f9f6d43e84f273a3672e3478a670197eacd7ca9"
+  },
+  {
+    "name": "CohortF",
+    "minimum": 10001,
+    "maximum": 30000,
+    "group": 1600,
+    "module_limit": 1600,
+    "scalar": 2,
+    "files": 827,
+    "source_bytes": 19193620,
+    "source_tree_sha256": "4fa195c30dd2b865040c5380adb957e1a305372e4966f5c6c64b812b5e3982cb"
+  },
+  {
+    "name": "CohortG",
+    "minimum": 30001,
+    "maximum": 100000,
+    "group": 1600,
+    "module_limit": 1600,
+    "scalar": 2,
+    "files": 1635,
+    "source_bytes": 44306195,
+    "source_tree_sha256": "83817d6b3a577f94cb3823008a88e5613f0faafb5846a02fed8093faa7abc8dd"
+  },
+  {
+    "name": "CohortH",
+    "minimum": 100001,
+    "maximum": 240000,
+    "group": 1600,
+    "module_limit": 1600,
+    "scalar": 2,
+    "files": 886,
+    "source_bytes": 25760670,
+    "source_tree_sha256": "3597f64f6191efb55823f956add96b18da88010a036c7bfcb8565f1a5214bf5b"
+  }
+]

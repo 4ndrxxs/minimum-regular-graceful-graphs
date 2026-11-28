@@ -1,0 +1,12 @@
+{
+  "Closed150": {
+    "exit": 0,
+    "command": "leanchecker -v Closed150",
+    "output": "replaying Closed150\nwall=90.12 s rss=3152860 KiB\n"
+  },
+  "Graph150": {
+    "exit": 0,
+    "command": "leanchecker -v Graph150",
+    "output": "replaying Graph150\nwall=135.20 s rss=4466424 KiB\n"
+  }
+}

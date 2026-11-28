@@ -1,0 +1,157 @@
+{
+  "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "checks": {
+    "Result": {
+      "sourceSha256": "500de6d9e70caff04eac6022eebb619bbe082ece8855e9b81d6bc0025779bdbb",
+      "objectSha256": "2736315f84c7457133afb6fc4640fd0a547db3aa1a07bfe19c91cbd3865f36b3",
+      "objectPreviouslyBuiltFromPublicSource": true,
+      "replay": "replaying Result"
+    },
+    "Minimum": {
+      "sourceSha256": "97e15cb65ee45dfb75ddfd27a75b6299cd7c07eff08858b070d99986bdb31e7d",
+      "objectSha256": "558b221aaa47f9bd8c9b551e0a259da346e9340001552bdc4f27a11584a15f3f",
+      "objectPreviouslyBuiltFromPublicSource": true,
+      "replay": "replaying Minimum"
+    },
+    "Closed150": {
+      "sourceSha256": "43d37aeb571545b96cda7e321239ae382b2f2d0ec68d6005f380405c2ffd7bac",
+      "objectSha256": "9b6d7a16bc63b52acca69c293f086e3168799b222c5ed922ffc6197f46ca8531",
+      "compileSeconds": 67.54,
+      "replay": "replaying Closed150"
+    },
+    "Calibrations": {
+      "sourceSha256": "85fa294246443c795c7305f3394ec020acfc718cef2642c978b0c1f227e99c6b",
+      "objectSha256": "3fa28a3cf1eddcad1cac2c0531b4dc2f085adbebf6ee73c9754df12b1a8dbe24",
+      "objectPreviouslyBuiltFromPublicSource": true,
+      "replay": "replaying Calibrations"
+    },
+    "GraphBridge": {
+      "sourceSha256": "4dfe1df97ec5956aed915c55c0cd498f26dcebebca5f37461b86f81e3b104342",
+      "objectSha256": "e6bd0d54387868024d9b3abcd891b61b568f45ef970609f21d6158ecc6e524e2",
+      "compileSeconds": 7.63,
+      "replay": "replaying GraphBridge"
+    },
+    "Bounds": {
+      "sourceSha256": "718bd5ac35bbd964421fa71e1f573471fc4555624b76ab4d37bb636d2cf3c836",
+      "objectSha256": "b14bb2dd4ec6312eebdcb920eca77580caa113ff9217638fb1f534463dd297a7",
+      "objectPreviouslyBuiltFromPublicSource": true,
+      "replay": "replaying Bounds"
+    },
+    "GraphLabeling": {
+      "sourceSha256": "10e70bc6aaa9e6d4bce139c36d568c10c74bd1517ae8bd88b173b69698c0b6b8",
+      "objectSha256": "cb24701c85374acb985fecd2dffd0bdbef14bdd900c2e2570f6f43aea48bdf67",
+      "objectPreviouslyBuiltFromPublicSource": true,
+      "replay": "replaying GraphLabeling"
+    },
+    "Graph150": {
+      "sourceSha256": "5df586fd5dac690bdc4cd7de3697f078a32d41aa9f3419c64e384450d5b8dcb4",
+      "objectSha256": "3a21bdbd50e019444df65e67e62062ad3939fa84c61db786312aaf612f847da1",
+      "compileSeconds": 76.35,
+      "replay": "replaying Graph150"
+    },
+    "MinimumAfter150": {
+      "sourceSha256": "528e90298414156cd8ad8ec71f8039752d3ec3616b2936729b9c7c807715633d",
+      "objectSha256": "2d3ef83b095c1b650feb539d7cf60eb574661ef1a2a9dfabfbae4226d1871b33",
+      "compileSeconds": 34.14,
+      "replay": "replaying MinimumAfter150"
+    }
+  },
+  "generatedFiles": 4149,
+  "generatedBytes": 100644839,
+  "generatedTreeSha256": "e4bd60949e9c9c387bb1376fad45640686c35cd938c33b728be09644df66c2f1",
+  "orientedPrefixes": 4096,
+  "endOfFileNewlineDifferences": {
+    "FastCount": {
+      "buildSourceSha256": "f5a372979b84f90eb93350cd5aa08e017c1d1f5b9715f3e8c0924dfa50ead4cb",
+      "publicSourceSha256": "f7cb2220b1b770e1aaa9753a528f8880fc45d87b42b9b28cb73bf29b56ac7c13"
+    }
+  },
+  "localImportModules": 4184,
+  "rootSourceSha256": {
+    "MinimumAfter150": "528e90298414156cd8ad8ec71f8039752d3ec3616b2936729b9c7c807715633d",
+    "Bounds": "718bd5ac35bbd964421fa71e1f573471fc4555624b76ab4d37bb636d2cf3c836",
+    "Calibrations": "85fa294246443c795c7305f3394ec020acfc718cef2642c978b0c1f227e99c6b",
+    "Minimum": "97e15cb65ee45dfb75ddfd27a75b6299cd7c07eff08858b070d99986bdb31e7d",
+    "Result": "500de6d9e70caff04eac6022eebb619bbe082ece8855e9b81d6bc0025779bdbb",
+    "Graph150": "5df586fd5dac690bdc4cd7de3697f078a32d41aa9f3419c64e384450d5b8dcb4",
+    "Closed150": "43d37aeb571545b96cda7e321239ae382b2f2d0ec68d6005f380405c2ffd7bac",
+    "Exhaustive": "2b1c159d59f5ad2f52b4c780cc35f69111b61f6da9837ea3cd51ccc01545d131",
+    "Cover": "6c8b4ba79b5190ebcce98b6e7660ddba7437682079e620f6eabde87429d0b33e",
+    "BatchResult": "e3a12576942033f320b121f9b734b0afa9b1a626d30b81b927c652014e2e199c",
+    "BatchPart0": "111a5972438ca665ed9b4f19af24dda8604c26e5a15a25d00c7413ff73451516",
+    "BatchMasks": "da1a47735b7f61f7889a412fb63bb980dacfba79e1a78f294848b0d783f41b13",
+    "Slice": "d52b3ca2ae5eecf0126f8fd0487b3ed450d2a043879f076400a0b284f2369b9b",
+    "PrefixBatch": "02675c22f0f41113937be1af995de77a1d3767207ef341c9959162ee2e896022",
+    "FastTree": "2043dc70f62d0823c7b12de68b806876fda326571c5253908eac83f03a455237",
+    "FastCount": "f7cb2220b1b770e1aaa9753a528f8880fc45d87b42b9b28cb73bf29b56ac7c13",
+    "BitTree": "f49307b802d9f321dbc9f92baa53fcb7822a7e7846a52898253e13a7074ad844",
+    "Model": "bef0855ef9fa676d1f0cccd97c721c18a270a936c683a95d2e743aacbdf30972",
+    "BatchPart1": "21ccaa18caf318da5126407e68525ae5f2536fd5441af4830a6a202bb6d382f2",
+    "BatchPart2": "89db905ba242be5e549dac03d2ce34aa45145af1ed16a3c9e047cc536ab32533",
+    "BatchPart3": "886654cabe4eb77f925c19adbeeab2227f3cbd6821ba1e3d386bb5f0a6b234d2",
+    "BatchPart4": "71bae753c299696305749eb00b81aba7d798b7e79336de0a12b137731f7813a8",
+    "BatchPart5": "39bfb31ef7227bc057fa31eba4b0fd779b3dbad3e5532ac5b56c1ee06a09401a",
+    "BatchPart6": "b7f0a41c4e7d5af16e6d7a564734b2bdafd23a1907c78f1e1892bb4e5a97d631",
+    "BatchPart7": "b3f03798103bc6f06efc6c2fa5b5e5d577adb6a7f0671c5ca406200b053f136f",
+    "Reflection": "07ced4c5ce779c6cf22ecb955fcf56ff40d81cf3e2e468451e18fb12d0538e5d",
+    "ChunkTape": "644ae1d25cc9a1c359c8147bc79246be7d493b5107a4efcefeb75d713d06878d",
+    "Tape": "ce4d7df18caeb44a913277d163ec9e3ad95d90efcf2f5a23f9d447aca38b0b88",
+    "DistanceSplit": "d1e3aff5bd1beb1b89d15877d658d1de14e35dc907ae1420c9b27cfd5e9e9966",
+    "PopSWAR": "ecb255b376adaab0d7d61fbbcdd29389591ac215f7c7551c1d8a60d8f11bb243",
+    "ScalarChunk": "a13e87915010f3c98e29a2807b110754ca8a2da266e44c2d31da56bf2b5fba8d",
+    "MaskCapacity": "1a7d17339e91a5c44abdebe7c48a0f5e0339eda573efa8880127138b4dbec216",
+    "GraphBridge": "4dfe1df97ec5956aed915c55c0cd498f26dcebebca5f37461b86f81e3b104342",
+    "Semantics": "1f614b322694cb339151f58a8b362b386b9720ebfafb8a454bbf445ff5f18bd4",
+    "GraphLabeling": "10e70bc6aaa9e6d4bce139c36d568c10c74bd1517ae8bd88b173b69698c0b6b8"
+  },
+  "axioms": [
+    "'Graceful15.FormalSearch.BitTree.no_realization_20_150' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Graceful15.FormalSearch.size_150_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Graceful15.size_of_gracefulOn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Graceful15.unordered_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Graceful15.minimum_of_165_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Graceful15.at_least_165' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Graceful15.minimum_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Graceful15.minimum_of_published_mark_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Graceful15.finite_graph_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "completedUTC": "2026-11-28T21:29:23.073924+00:00",
+  "committedRootSourceSha256": {
+    "MinimumAfter150": "528e90298414156cd8ad8ec71f8039752d3ec3616b2936729b9c7c807715633d",
+    "Bounds": "718bd5ac35bbd964421fa71e1f573471fc4555624b76ab4d37bb636d2cf3c836",
+    "Calibrations": "85fa294246443c795c7305f3394ec020acfc718cef2642c978b0c1f227e99c6b",
+    "Minimum": "97e15cb65ee45dfb75ddfd27a75b6299cd7c07eff08858b070d99986bdb31e7d",
+    "Result": "500de6d9e70caff04eac6022eebb619bbe082ece8855e9b81d6bc0025779bdbb",
+    "Graph150": "5df586fd5dac690bdc4cd7de3697f078a32d41aa9f3419c64e384450d5b8dcb4",
+    "Closed150": "43d37aeb571545b96cda7e321239ae382b2f2d0ec68d6005f380405c2ffd7bac",
+    "Exhaustive": "2b1c159d59f5ad2f52b4c780cc35f69111b61f6da9837ea3cd51ccc01545d131",
+    "Cover": "75def02254521041466852c4d34d7f96855198638911a1b61876907bd22903d8",
+    "BatchResult": "922c73296a883999ff2456097e8d5f86a0f474bd3c98257aea809c0c3d7b3426",
+    "BatchPart0": "36e59092390a8a8a8ae903c365584015e216c7c1b57ce5c2e39e8170de25f0f5",
+    "BatchMasks": "44d7dac0d9438c8862667f739dc66e2fa541536730e0a15a0ea88a50a9e625f6",
+    "Slice": "d52b3ca2ae5eecf0126f8fd0487b3ed450d2a043879f076400a0b284f2369b9b",
+    "PrefixBatch": "02675c22f0f41113937be1af995de77a1d3767207ef341c9959162ee2e896022",
+    "FastTree": "2043dc70f62d0823c7b12de68b806876fda326571c5253908eac83f03a455237",
+    "FastCount": "f7cb2220b1b770e1aaa9753a528f8880fc45d87b42b9b28cb73bf29b56ac7c13",
+    "BitTree": "f49307b802d9f321dbc9f92baa53fcb7822a7e7846a52898253e13a7074ad844",
+    "Model": "bef0855ef9fa676d1f0cccd97c721c18a270a936c683a95d2e743aacbdf30972",
+    "BatchPart1": "fea20af10a25652108f6859979a06976ece90666ce3b16a76add57012c49bbee",
+    "BatchPart2": "088548e7bb32f8e367f75b1531fe60d52d03e61f95995c9140a198517f888e3f",
+    "BatchPart3": "3c3afbf2f070e4604ddf3d06273eac6df8c57b98f213e72050c2888d368b8364",
+    "BatchPart4": "9061e28c764a009aed5efeef7813280192bc5eff473264d080a591a48df2de14",
+    "BatchPart5": "b28d076eb66dd2b23912cf23b07a2585aa226743c4f1b2344e3c4f2d524df2bf",
+    "BatchPart6": "532b78cee9234a56f7155541cbea5cc0f9ecb16b5199282c1c6bbc1aa19bb5fa",
+    "BatchPart7": "590b8b40d9450e6bc71d358c489d520974f1c18b3fc4b6682c75bb3a8690bb17",
+    "Reflection": "07ced4c5ce779c6cf22ecb955fcf56ff40d81cf3e2e468451e18fb12d0538e5d",
+    "ChunkTape": "644ae1d25cc9a1c359c8147bc79246be7d493b5107a4efcefeb75d713d06878d",
+    "Tape": "ce4d7df18caeb44a913277d163ec9e3ad95d90efcf2f5a23f9d447aca38b0b88",
+    "DistanceSplit": "d1e3aff5bd1beb1b89d15877d658d1de14e35dc907ae1420c9b27cfd5e9e9966",
+    "PopSWAR": "ecb255b376adaab0d7d61fbbcdd29389591ac215f7c7551c1d8a60d8f11bb243",
+    "ScalarChunk": "a13e87915010f3c98e29a2807b110754ca8a2da266e44c2d31da56bf2b5fba8d",
+    "MaskCapacity": "1a7d17339e91a5c44abdebe7c48a0f5e0339eda573efa8880127138b4dbec216",
+    "GraphBridge": "4dfe1df97ec5956aed915c55c0cd498f26dcebebca5f37461b86f81e3b104342",
+    "Semantics": "1f614b322694cb339151f58a8b362b386b9720ebfafb8a454bbf445ff5f18bd4",
+    "GraphLabeling": "10e70bc6aaa9e6d4bce139c36d568c10c74bd1517ae8bd88b173b69698c0b6b8"
+  },
+  "sourceDigestConvention": "rootSourceSha256 records the build workspace bytes. committedRootSourceSha256 records the Git blob bytes, after Git's LF line-ending normalization."
+}

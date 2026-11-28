@@ -151,10 +151,10 @@ In each column \(n<M(m)\), which eliminates every smaller edge count.
 
 The accompanying \href{https://github.com/4ndrxxs/minimum-regular-graceful-graphs}
 {Lean~4 development} checks the construction in mathlib's
-\texttt{SimpleGraph}. Integer inequalities exclude 120 and 135 edges
-in Lean. An independent native exhaustive search excludes both 150 and
-165 edges. The published mark counts give the four exclusions used
-in the proof above.
+\texttt{SimpleGraph}. Integer inequalities exclude 120 and 135 edges,
+and a Lean proof-producing search rules out 150 edges on 20 vertices.
+Thus the formal minimum is either 165 or 180. The published bound
+\(M(165)=23\) excludes 165. A separate native search reaches the same conclusion.
 
 \newpage
 \section{The minimum at degree 17}

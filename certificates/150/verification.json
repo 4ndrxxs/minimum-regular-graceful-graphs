@@ -1,0 +1,94 @@
+{
+  "edgeCount": 150,
+  "cohorts": [
+    {
+      "cohort": "CohortA",
+      "files": 15,
+      "sourceBytes": 310822,
+      "sourceTreeSha256": "158adba11763eac02401cbfd72529470d698b15a9caf8f7f39a1887af45a297b",
+      "searchNodes": 11501,
+      "orientedPrefixes": 2669,
+      "seconds": 0.301
+    },
+    {
+      "cohort": "CohortB",
+      "files": 39,
+      "sourceBytes": 535187,
+      "sourceTreeSha256": "0b1a5bab214e511fbe46409fc79398020caf8289ddb58c197ba65cc714e873fb",
+      "searchNodes": 24466,
+      "orientedPrefixes": 2813,
+      "seconds": 0.212
+    },
+    {
+      "cohort": "CohortC",
+      "files": 141,
+      "sourceBytes": 2152110,
+      "sourceTreeSha256": "a4b8614731ce92f6a81376002f86c7375d2f5ac14bc6ce398234e62079081a2e",
+      "searchNodes": 102679,
+      "orientedPrefixes": 3091,
+      "seconds": 0.723
+    },
+    {
+      "cohort": "CohortD",
+      "files": 110,
+      "sourceBytes": 540461,
+      "sourceTreeSha256": "84b53f97b663024d3deaa05652973012a76043daa2f391d6fd0d77072aa6e6d2",
+      "searchNodes": 21917,
+      "orientedPrefixes": 3309,
+      "seconds": 0.302
+    },
+    {
+      "cohort": "CohortE",
+      "files": 496,
+      "sourceBytes": 7845774,
+      "sourceTreeSha256": "23e993e4d6e650d72405ca5d7f9f6d43e84f273a3672e3478a670197eacd7ca9",
+      "searchNodes": 418794,
+      "orientedPrefixes": 3728,
+      "seconds": 3.077
+    },
+    {
+      "cohort": "CohortF",
+      "files": 827,
+      "sourceBytes": 19193620,
+      "sourceTreeSha256": "4fa195c30dd2b865040c5380adb957e1a305372e4966f5c6c64b812b5e3982cb",
+      "searchNodes": 1025550,
+      "orientedPrefixes": 3940,
+      "seconds": 6.646
+    },
+    {
+      "cohort": "CohortG",
+      "files": 1635,
+      "sourceBytes": 44306195,
+      "sourceTreeSha256": "83817d6b3a577f94cb3823008a88e5613f0faafb5846a02fed8093faa7abc8dd",
+      "searchNodes": 2338639,
+      "orientedPrefixes": 4076,
+      "seconds": 14.474
+    },
+    {
+      "cohort": "CohortH",
+      "files": 886,
+      "sourceBytes": 25760670,
+      "sourceTreeSha256": "3597f64f6191efb55823f956add96b18da88010a036c7bfcb8565f1a5214bf5b",
+      "searchNodes": 1328911,
+      "orientedPrefixes": 4096,
+      "seconds": 8.16
+    }
+  ],
+  "initialPrefixes": 2208,
+  "canonicalResidualPrefixes": 951,
+  "plainNodes": 8327870,
+  "seconds": 61.052,
+  "totalFiles": 4149,
+  "totalSourceBytes": 100644839,
+  "individualArchiveMemberMatches": 4149,
+  "sourceFilesSha256": {
+    "cohorts.json": "b065ddffbb052adbbc4afc4d2087bfe264b23dc1c3dd31a9f16a4b330c8b8f61",
+    "generate.py": "4def7379e6b98dd8c87e364621f7d3ca4786793784cc3a48fc89b2be1ae56f26",
+    "render.py": "3fb98549d17084981aa3838697873953cf2be7b1ee95410e436b2605f6a5b29c",
+    "tracegen.cpp": "f2e15a544afcd1c31b5b94bcfa8af2e5ac32c20e126b242fa3041c5edb6095ed"
+  },
+  "referenceIndexSha256": "b6e0a225f404f5c017123839718c4f8fed6b9b45b986923f50ddddebee315899",
+  "compiler": "13.3.0",
+  "python": "3.12.3",
+  "completeTestSeconds": 62.234
+}

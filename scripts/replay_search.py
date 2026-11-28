@@ -28,7 +28,10 @@ TARGETS = {
     "RulerCatalogue": tuple(f"Graceful15.FormalSearch.Catalogue.{name}" for name in
                             ("weight_excludes", "parity_excludes", "split_excludes")),
     "Calibrations": ("Graceful15.Calibrations.noRuler120", "Graceful15.Calibrations.noRuler135"),
-    "MinimumAfter150": ("Graceful15.minimum_of_165_exclusion",),
+    "MinimumAfter150": tuple(f"Graceful15.{name}" for name in (
+        "minimum_of_165_exclusion", "at_least_165", "minimum_dichotomy",
+        "minimum_of_published_mark_bound", "finite_graph_lower_bound")),
+    "GraphLabeling": ("Graceful15.size_of_gracefulOn", "Graceful15.unordered_witness"),
     "Graph150": ("Graceful15.FormalSearch.size_150_excluded",),
     "Closed150": ("Graceful15.FormalSearch.BitTree.no_realization_20_150",),
 }

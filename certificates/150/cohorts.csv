@@ -1,0 +1,9 @@
+cohort,canonical_cases,search_nodes,generated_modules,oriented_classes,aggregate_verified,workers,cohort_wall_s,aggregate_peak_rss_kib
+CohortA,235,11501,15,2669,success,2,52.1,1963716
+CohortB,72,24466,39,2813,success,4,52.9,1974796
+CohortC,140,102679,141,3091,success,6,155.8,2019564
+CohortD,109,21917,110,3309,success,6,78.8,2027756
+CohortE,211,418794,496,3728,success,6,980.0,2164316
+CohortF,106,1025550,827,3940,success,6,2027.7,2444036
+CohortG,68,2338639,1635,4076,success,6,6538.2,3080156
+CohortH,10,1328911,886,4096,success,6,5759.3,3423124
